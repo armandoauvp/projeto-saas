@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/*
+  Direção:
+  1. Tinta quase preta tingida de quente + papel cinza claro como neutros; um acento laranja só para ações e o fulcro 3D.
+  2. DM Sans para tudo: peso 500 nos títulos, 400 no corpo (vem da referência visual escolhida).
+  3. Grade de 12 colunas com linhas finas (hairlines) separando seções; o degradê claro→escuro aparece uma vez, no hero.
+*/
+@theme {
+  --color-ink: #0e0d0c;
+  --color-ink-2: #171614;
+  --color-ink-3: #22201e;
+  --color-paper: #ecebe7;
+  --color-paper-2: #dcdad5;
+  --color-fg: #f3f1ec;
+  --color-fg-muted: #bdb8b0;
+  --color-ink-muted: #4a4743;
+  --color-line: rgb(243 241 236 / 0.16);
+  --color-line-dark: rgb(14 13 12 / 0.18);
+  --color-accent: #ff7a1a;
+  --color-accent-hover: #ff9142;
+  --color-danger: #ff8a7a;
+
+  --font-sans: var(--font-dm-sans), ui-sans-serif, sans-serif;
+
+  --radius-input: 6px;
+  --radius-button: 8px;
+  --radius-panel: 12px;
+
+  --tracking-display: -0.03em;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
