@@ -1,5 +1,6 @@
 import { ApplicationForm } from "@/components/application-form";
 import { CoinScene } from "@/components/coin-scene";
+import { StepsTimeline } from "@/components/steps-timeline";
 import { YoutubeFacade } from "@/components/youtube-facade";
 import { people, site, type Person } from "@/content/site";
 
@@ -270,7 +271,7 @@ const steps = [
   ["Proposta", "Com a conversa feita, seguimos para uma proposta de sociedade."],
 ] as const;
 
-// O requisito principal como frase de destaque, e os passos numa linha do tempo horizontal.
+// O requisito principal como frase de destaque, e os passos numa linha do tempo que se preenche com a rolagem.
 function HowItWorks() {
   return (
     <section id="como-funciona" className="scroll-mt-8 border-t border-line bg-ink py-24 md:py-36" aria-labelledby="como-title">
@@ -290,23 +291,7 @@ function HowItWorks() {
         </div>
 
         <h3 className="mt-20 text-xl font-medium md:mt-28">Como funciona</h3>
-        <ol className="relative mt-8 grid gap-10 md:grid-cols-4 md:gap-8">
-          {/* Linha que liga os passos: horizontal no desktop, vertical no celular. */}
-          <span
-            aria-hidden="true"
-            className="absolute bottom-2 left-[7px] top-2 w-px bg-fg/25 md:bottom-auto md:left-0 md:right-0 md:top-[7px] md:h-px md:w-auto"
-          />
-          {steps.map(([title, text], index) => (
-            <li key={title} className="relative pl-10 md:pl-0 md:pt-12">
-              <span aria-hidden="true" className="absolute left-0 top-0 size-[15px] rounded-full border border-fg/60 bg-ink" />
-              <p className="text-[clamp(2.5rem,4vw,3.5rem)] font-medium leading-none tracking-[var(--tracking-display)] text-fg-muted tabular-nums">
-                {index + 1}
-              </p>
-              <p className="mt-4 text-lg font-medium text-fg">{title}</p>
-              <p className="mt-2 leading-relaxed text-fg-muted">{text}</p>
-            </li>
-          ))}
-        </ol>
+        <StepsTimeline steps={steps} />
       </div>
     </section>
   );
