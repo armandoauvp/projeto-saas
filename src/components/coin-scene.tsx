@@ -9,9 +9,9 @@ import type * as THREE_NS from "three";
   - "hero"   ("a gente investe"): moedas de metal caindo, como investimento entrando
   - "thesis" ("você continua dono da maior parte"): a participação da empresa em 3D; a fatia do
              investidor começa com 80% e encolhe enquanto você lê, a sua cresce
-  - "stack"  ("alavancar a sua empresa"): pilha de moedas que cresce com a rolagem
+  - "stack"  ("alavancar a sua empresa"): chuva lenta de moedas em vários planos de profundidade
 
-  Renderiza só quando algo muda (rolagem, ponteiro, entrada, resize).
+  Renderiza só quando algo muda (rolagem, ponteiro, entrada, resize) ou enquanto a chuva está na tela.
 */
 
 type Stage = "hero" | "thesis" | "stack";
@@ -326,28 +326,59 @@ export function CoinScene() {
       investorSlice.position.set(Math.cos(INVESTOR_DIR) * 0.12, Math.sin(INVESTOR_DIR) * 0.12, 0);
       setShare(0.8);
 
-      // --- 3. Pilha.
-      const stackGroup = new THREE.Group();
-      rig.add(stackGroup);
-      // Duas pilhas (uma alta e uma menor atrás, à direita), crescendo juntas, altura por altura.
-      const STACKS = isSmall()
-        ? [
-            { count: 15, x: 0, z: 0 },
-            { count: 9, x: 1.15, z: -0.8 },
-          ]
-        : [
-            { count: 24, x: 0, z: 0 },
-            { count: 14, x: 1.25, z: -0.85 },
-          ];
-      const stackSlots = STACKS.flatMap((s, si) =>
-        Array.from({ length: s.count }, (_, level) => ({ stack: si, level, x: s.x, z: s.z })),
-      ).sort((a, b) => a.level - b.level || a.stack - b.stack);
-      const stackCount = stackSlots.length;
-      const stackCoins = stackSlots.map(() => {
-        const coin = new THREE.Mesh(coinGeometry, coinMaterials);
-        stackGroup.add(coin);
-        return coin;
-      });
+      // --- 3. Chuva: moedas caindo em câmera lenta, em vários planos de profundidade, em loop.
+      // Cada moeda tem posição horizontal normalizada, profundidade, velocidade e giro próprios.
+      const rainGroup = new THREE.Group();
+      rig.add(rainGroup);
+      const RAIN_COUNT = isSmall() ? 32 : 60;
+      let seed = 7;
+      const rand = () => {
+        // mulberry32: aleatório determinístico, a chuva sai igual em toda visita
+        seed = (seed + 0x6d2b79f5) | 0;
+        let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+      // Três camadas: longe (pequenas e lentas), meio e perto (maiores e um pouco mais rápidas).
+      const LAYERS = [
+        { z: [-9, -5], speed: [0.045, 0.06], share: 0.5 },
+        { z: [-4, -1], speed: [0.055, 0.075], share: 0.35 },
+        { z: [0, 2.6], speed: [0.07, 0.09], share: 0.15 },
+      ] as const;
+      type RainCoin = {
+        nx: number; // -1..1 na largura visível daquela profundidade
+        z: number;
+        speed: number; // fração da altura da seção por segundo
+        offset: number; // fase inicial (0..1)
+        rx: number;
+        ry: number;
+        rz: number;
+        spin: [number, number, number]; // rad/s
+        size: number;
+      };
+      const rainCoins: RainCoin[] = [];
+      for (let i = 0; i < RAIN_COUNT; i++) {
+        const r = rand();
+        const layer = r < LAYERS[0].share ? LAYERS[0] : r < LAYERS[0].share + LAYERS[1].share ? LAYERS[1] : LAYERS[2];
+        const lerp = (range: readonly [number, number]) => range[0] + rand() * (range[1] - range[0]);
+        rainCoins.push({
+          nx: rand() * 2 - 1,
+          z: lerp(layer.z),
+          speed: lerp(layer.speed),
+          offset: rand(),
+          rx: rand() * Math.PI * 2,
+          ry: rand() * Math.PI * 2,
+          rz: rand() * Math.PI * 2,
+          spin: [(rand() - 0.5) * 1.1, (rand() - 0.5) * 0.8, (rand() - 0.5) * 0.9],
+          size: (0.24 + rand() * 0.08) * (isSmall() ? 0.7 : 1),
+        });
+      }
+      // Uma malha instanciada desenha todas as moedas numa única chamada.
+      const rain = new THREE.InstancedMesh(coinGeometry, coinMaterials, RAIN_COUNT);
+      rain.frustumCulled = false;
+      rainGroup.add(rain);
+      const rainDummy = new THREE.Object3D();
+      const rainClockStart = performance.now();
 
       // --- Medidas da página.
       const stages = new Map<Stage, { top: number; height: number }>();
@@ -483,33 +514,41 @@ export function CoinScene() {
         placeLabel(youLabel, youSlice, youAnchor, thesisVisible);
         placeLabel(investorLabel, investorSlice, investorAnchor, thesisVisible);
 
-        // --- Pilha
+        // --- Chuva
+        let raining = false;
         const stack = stages.get("stack");
         if (stack) {
           const raw = stageProgress("stack", smoothScroll);
-          stackGroup.visible = raw > -0.05 && raw < 1.05;
-          const p = clamp(raw);
-          const anchorY = pageToWorldY(stack.top + stack.height * (small ? 0.3 : 0.55), smoothScroll);
-          stackGroup.position.set(small ? -0.3 : visW * 0.2, anchorY - (small ? 0.95 : 1.55), 0);
-          stackGroup.rotation.set(0.32, -0.4 + (reduceMotion ? 0 : p * 0.5), -0.05);
-          stackGroup.scale.setScalar(small ? 0.5 : 0.72);
-          const grow = reduceMotion ? 1 : smooth(0.08, 0.62, p);
-          stackCoins.forEach((coin, i) => {
-            const { level, x, z } = stackSlots[i];
-            // Cada moeda cai no lugar quando o progresso passa a sua vez.
-            const local = clamp(grow * stackCount - i);
-            const drop = easeOut(local);
-            coin.visible = local > 0.001;
-            coin.position.set(
-              x + Math.sin(i * 1.7) * 0.05,
-              level * 0.172 + (1 - drop) * 2.6,
-              z + Math.cos(i * 1.3) * 0.05,
-            );
-            coin.rotation.set((1 - drop) * 0.9, i * 0.5, (1 - drop) * -0.5);
-          });
+          const visible = raw > -0.05 && raw < 1.05;
+          rainGroup.visible = visible;
+          raining = visible && !reduceMotion;
+          if (visible) {
+            const vh = window.innerHeight;
+            const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+            // Faixa de queda em pixels da tela: começa um pouco acima da seção (atrás da seção
+            // escura de cima) e termina no fundo dela, coberto pelo degradê.
+            const sectionTop = stack.top - smoothScroll;
+            const startPx = sectionTop - vh * 0.15;
+            const endPx = sectionTop + stack.height + vh * 0.05;
+            const time = reduceMotion ? 0 : (now - rainClockStart) / 1000;
+            rainCoins.forEach((c, i) => {
+              const f = (c.offset + time * c.speed) % 1;
+              const screenY = startPx + f * (endPx - startPx);
+              // Converte posição de tela em mundo na profundidade da moeda.
+              const dist = CAM_Z - c.z;
+              const halfH = tanHalf * dist;
+              const halfW = halfH * camera.aspect;
+              rainDummy.position.set(c.nx * halfW * 1.05, -(screenY / vh - 0.5) * 2 * halfH, c.z);
+              rainDummy.rotation.set(c.rx + time * c.spin[0], c.ry + time * c.spin[1], c.rz + time * c.spin[2]);
+              rainDummy.scale.setScalar(c.size);
+              rainDummy.updateMatrix();
+              rain.setMatrixAt(i, rainDummy.matrix);
+            });
+            rain.instanceMatrix.needsUpdate = true;
+          }
         }
 
-        return entranceT < 1.6;
+        return entranceT < 1.6 || raining;
       };
 
       const step = (now: number) => {

@@ -300,15 +300,31 @@ function HowItWorks() {
 function Apply() {
   return (
     <section id="inscricao" className="scroll-mt-4" aria-labelledby="inscricao-title">
-      {/* Janela para a pilha de moedas. */}
-      <div data-coin-stage="stack" className="flex min-h-[90svh] items-end pb-16 pt-[40svh] md:items-center md:py-32">
+      {/* Janela para a chuva de moedas: chamada no topo; no fundo, um degradê escuro cobre as
+          moedas e emenda com o formulário. */}
+      <div data-coin-stage="stack" className="relative isolate min-h-[105svh] pb-[45svh] pt-24 md:pt-32">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[55%] bg-[linear-gradient(180deg,rgb(14_13_12/0)_0%,rgb(14_13_12/0.55)_45%,#0e0d0c_100%)]"
+        />
         <div className={container}>
           <h2
             id="inscricao-title"
-            className="max-w-[17ch] text-balance text-[clamp(2.25rem,5.6vw,4.5rem)] font-medium leading-[1.02] tracking-[var(--tracking-display)]"
+            className="max-w-[16ch] text-balance text-[clamp(2.75rem,7.4vw,6.25rem)] font-medium leading-[0.98] tracking-[var(--tracking-display)] [text-shadow:0_2px_24px_rgb(14_13_12/0.45)]"
           >
             Bora firmar uma sociedade e alavancar a sua empresa juntos?
           </h2>
+          <div className="mt-8 flex flex-col gap-6 md:mt-10 md:flex-row md:items-center md:gap-10">
+            <a
+              href="#inscricao-etapas"
+              className="inline-flex min-h-14 w-full items-center justify-center rounded-[var(--radius-button)] bg-fg px-8 text-lg font-medium text-ink transition-colors duration-150 ease-out hover:bg-paper-2 sm:w-auto"
+            >
+              Começar minha inscrição
+            </a>
+            <p className="max-w-[40ch] text-lg leading-relaxed text-fg [text-shadow:0_1px_12px_rgb(14_13_12/0.75)]">
+              São 4 etapas: você, o projeto, os números e o envio. Qualquer pessoa pode se inscrever.
+            </p>
+          </div>
         </div>
       </div>
       <div className="bg-ink pb-24 md:pb-32">
