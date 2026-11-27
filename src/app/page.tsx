@@ -2,9 +2,12 @@ import { ApplicationForm } from "@/components/application-form";
 import { CoinScene } from "@/components/coin-scene";
 import { StepsTimeline } from "@/components/steps-timeline";
 import { YoutubeFacade } from "@/components/youtube-facade";
+import { homeJsonLd } from "@/content/seo";
 import { people, site, type Person } from "@/content/site";
 
 const container = "mx-auto w-full max-w-[1200px] px-4 sm:px-8";
+// "<" escapado no JSON-LD para nenhum texto conseguir fechar a tag <script>.
+const LT_ESCAPED = String.fromCharCode(92) + "u003c";
 const h2 = "text-balance text-[clamp(1.75rem,3.4vw,2.75rem)] font-medium leading-[1.1] tracking-[var(--tracking-display)]";
 
 function PrimaryButton({ href, children }: { href: string; children: React.ReactNode }) {
@@ -20,31 +23,33 @@ function PrimaryButton({ href, children }: { href: string; children: React.React
 
 function Hero() {
   return (
-    <header data-coin-stage="hero" className="relative flex min-h-[100svh] flex-col">
-      <nav className={`${container} flex items-center justify-between pt-6`} aria-label="Principal">
-        <a href="#" className="inline-flex min-h-11 items-center" aria-label="Alavanca AUVP, início da página">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/alavanca-auvp-branca.svg" alt="" width={169} height={40} className="h-10 w-auto sm:h-11" />
-        </a>
-        <a
-          href="#inscricao"
-          className="inline-flex min-h-11 items-center rounded-[var(--radius-button)] bg-ink px-5 text-sm font-medium text-fg transition-colors duration-150 ease-out hover:bg-ink-3"
-        >
-          Inscrever projeto
-        </a>
-      </nav>
+    <section data-coin-stage="hero" className="relative flex min-h-[100svh] flex-col" aria-labelledby="hero-title">
+      <header>
+        <nav className={`${container} flex items-center justify-between pt-6`} aria-label="Principal">
+          <a href="#" className="inline-flex min-h-11 items-center" aria-label="Alavanca AUVP, início da página">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/alavanca-auvp-branca.svg" alt="" width={169} height={40} className="h-10 w-auto sm:h-11" />
+          </a>
+          <a
+            href="#inscricao"
+            className="inline-flex min-h-11 items-center rounded-[var(--radius-button)] bg-ink px-5 text-sm font-medium text-fg transition-colors duration-150 ease-out hover:bg-ink-3"
+          >
+            Inscrever projeto
+          </a>
+        </nav>
+      </header>
 
       {/* Texto empilhado à esquerda, centrado na altura das moedas (que ficam à direita). */}
       <div className={`${container} flex flex-1 items-end pb-12 pt-[42svh] md:items-center md:py-16`}>
         <div data-hero-copy className="max-w-[640px]">
           <p className="text-base font-medium text-fg">{site.partners}</p>
           {/* Uma frase por bloco: evita "no" ou "A" sobrando no fim da linha. */}
-          <h1 className="mt-4 max-w-[14ch] text-[clamp(2.75rem,6.6vw,5.25rem)] font-medium leading-[1] tracking-[var(--tracking-display)] text-fg">
+          <h1 id="hero-title" className="mt-4 max-w-[14ch] text-[clamp(2.75rem,6.6vw,5.25rem)] font-medium leading-[1] tracking-[var(--tracking-display)] text-fg">
             <span className="block text-balance">A gente investe no seu SaaS.</span>
             <span className="block text-balance">A maior parte continua sua.</span>
           </h1>
           <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-fg/85">
-            O Galego e a AUVP compram uma participação pequena da sua empresa, num valuation justo, e entram com
+            O Augusto Galego e a AUVP compram uma participação pequena da sua empresa, num valuation justo, e entram com
             dinheiro, distribuição e gente para ela crescer.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -58,7 +63,7 @@ function Hero() {
           </div>
         </div>
       </div>
-    </header>
+    </section>
   );
 }
 
@@ -68,9 +73,9 @@ function Video() {
     <section className="bg-ink pt-16" aria-labelledby="video-title">
       <div className={container}>
         <h2 id="video-title" className="sr-only">
-          Vídeo do Galego explicando a proposta
+          Vídeo do Augusto Galego explicando a proposta
         </h2>
-        <YoutubeFacade videoId={site.youtubeVideoId} title="Galego explica a proposta da Alavanca" />
+        <YoutubeFacade videoId={site.youtubeVideoId} title="Augusto Galego explica a proposta da Alavanca AUVP" />
       </div>
     </section>
   );
@@ -126,7 +131,7 @@ const pillars = [
   {
     title: "Acesso",
     items: [
-      "O alcance do Galego no YouTube, no Instagram e no LinkedIn.",
+      "O alcance do Augusto Galego no YouTube, no Instagram e no LinkedIn.",
       "A AUVP, que impacta milhões de investidores todo mês e tem uma comunidade enorme por trás.",
     ],
   },
@@ -136,9 +141,9 @@ function Support() {
   return (
     <section className="border-t border-line bg-ink py-24 md:py-32" aria-labelledby="apoio-title">
       <div className={`${container} grid gap-14 md:grid-cols-12 md:gap-10`}>
-        {/* Esquerda: foto do Galego com a frase dele no roteiro do vídeo. */}
+        {/* Esquerda: foto do Augusto Galego com a frase dele no roteiro do vídeo. */}
         <figure className="relative overflow-hidden rounded-[var(--radius-panel)] bg-ink-2 md:col-span-6">
-          {/* Foto do Galego gravando: enquadramento puxado para o rosto, à esquerda do microfone. */}
+          {/* Foto do Augusto Galego gravando: enquadramento puxado para o rosto, à esquerda do microfone. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/team/augusto-galego-gravando.webp"
@@ -251,7 +256,7 @@ function People() {
             Quem está do outro lado
           </h2>
           <p className="mt-5 max-w-[36ch] leading-relaxed text-fg-muted">
-            O Galego e o Alyf tocam o projeto, com a AUVP trabalhando junto como empresa.
+            O Augusto Galego e o Alyf Mendonça tocam o projeto, com a AUVP trabalhando junto como empresa.
           </p>
         </div>
         <div className="grid gap-10 sm:grid-cols-2 md:col-span-8">
@@ -347,7 +352,7 @@ function Footer() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/alavanca-auvp-laranja.svg" alt="Alavanca AUVP" width={135} height={32} className="h-8 w-auto" />
           <p>
-            Um projeto do Galego com a{" "}
+            Um projeto do Augusto Galego com a{" "}
             <a href={site.auvpUrl} className="text-fg underline-offset-4 hover:underline" rel="noopener">
               AUVP
             </a>
@@ -357,7 +362,7 @@ function Footer() {
         <nav className="flex gap-6" aria-label="Rodapé">
           {site.galegoChannelUrl ? (
             <a href={site.galegoChannelUrl} className="inline-flex min-h-11 items-center hover:text-fg" rel="noopener">
-              Canal do Galego
+              Canal do Augusto Galego
             </a>
           ) : null}
           <a href="/privacidade" className="inline-flex min-h-11 items-center hover:text-fg">
@@ -372,10 +377,15 @@ function Footer() {
 export default function Home() {
   return (
     <>
+      {/* Dados estruturados (schema.org) da página: ver src/content/seo.ts e docs/seo-geo.md. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd()).replace(/</g, LT_ESCAPED) }}
+      />
       <CoinScene />
       <div className="grain" aria-hidden="true" />
-      <Hero />
       <main>
+        <Hero />
         <Video />
         <Problems />
         <Support />

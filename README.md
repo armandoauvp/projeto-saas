@@ -1,4 +1,4 @@
-# Alavanca (Galego × AUVP)
+# Alavanca AUVP (Augusto Galego × AUVP)
 
 Landing page de captação de SaaS e empresas de tecnologia para investimento. Next.js 16 (App Router) + Tailwind 4, deploy na Vercel.
 
@@ -16,11 +16,14 @@ Sem as variáveis do Google Sheets, o formulário funciona em dev e só registra
 
 `src/content/site.ts`:
 
-- `youtubeVideoId`: ID do vídeo do Galego. Vazio esconde a seção do vídeo.
+- `youtubeVideoId`: ID do vídeo do Augusto Galego. Vazio esconde a seção do vídeo.
 - `galegoChannelUrl`: link do canal (aparece no rodapé).
-- `auvpLogoWhite`: caminho do logo AUVP branco em `/public` (ex.: `/brand/auvp-branco.svg`).
 - `privacyEmail`: e-mail para pedidos LGPD.
 - `people[].photo`: fotos em `/public/team/`. Sem foto, a pessoa aparece só com nome e cargo.
+
+## SEO e GEO
+
+Títulos, descrições e fatos do programa ficam em `src/content/seo.ts`. O checklist do que atualizar quando o projeto mudar está em [`docs/seo-geo.md`](docs/seo-geo.md).
 
 ## Google Sheets
 

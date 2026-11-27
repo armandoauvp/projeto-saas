@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Política de privacidade | Alavanca AUVP",
+  title: "Política de privacidade",
+  description: "Como a Alavanca AUVP trata os dados enviados no formulário de inscrição, conforme a LGPD.",
   alternates: { canonical: "/privacidade" },
 };
 
@@ -27,7 +28,7 @@ export default function Privacidade() {
       <div className="mt-10 space-y-6 text-lg leading-relaxed text-fg-muted [&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-medium [&_h2]:text-fg">
         <p>
           Esta página explica como tratamos os dados enviados no formulário de inscrição da Alavanca AUVP, projeto do
-          Galego com a AUVP.
+          Augusto Galego com a AUVP.
         </p>
         <h2>Quais dados coletamos</h2>
         <p>

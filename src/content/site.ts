@@ -1,7 +1,7 @@
 // Dados editáveis da página. Troque aqui quando os links e fotos chegarem.
 export const site = {
   name: "Alavanca AUVP",
-  partners: "Galego × AUVP",
+  partners: "Augusto Galego × AUVP",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   // ID do vídeo no YouTube (o trecho depois de "v="). Vazio esconde a seção do vídeo.
   youtubeVideoId: "",

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans } from "next/font/google";
 import { UtmPropagator } from "@/components/utm-propagator";
+import { seo } from "@/content/seo";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -11,30 +12,47 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-const description =
-  "O Galego e a AUVP investem em SaaS e empresas de tecnologia brasileiras: participação pequena, valuation justo, e o founder com a maior parte. Inscreva seu projeto.";
-
+// Textos vêm de src/content/seo.ts. Ícones, imagem de compartilhamento, manifesto, robots e
+// sitemap são arquivos de convenção em src/app (icon.svg, apple-icon.tsx, opengraph-image.tsx...).
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "Alavanca AUVP | Galego e AUVP investem no seu SaaS",
-  description,
+  title: { default: seo.title, template: `%s | ${seo.siteName}` },
+  description: seo.description,
+  applicationName: seo.siteName,
+  authors: [{ name: "AUVP", url: site.auvpUrl }],
+  creator: "AUVP",
+  publisher: "AUVP",
+  category: "business",
   alternates: { canonical: "/" },
-  openGraph: {
-    title: "Alavanca AUVP | Galego e AUVP investem no seu SaaS",
-    description,
-    type: "website",
-    locale: "pt_BR",
-    siteName: "Alavanca AUVP",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
+  openGraph: {
+    title: seo.title,
+    description: seo.description,
+    url: "/",
+    type: "website",
+    locale: seo.locale,
+    siteName: seo.siteName,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: seo.title,
+    description: seo.description,
+  },
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e0d0c",
+  themeColor: seo.themeColor,
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${dmSans.variable} antialiased`}>
+    <html lang={seo.language} className={`${dmSans.variable} antialiased`}>
       <body className="min-h-screen text-pretty">
         {children}
         <UtmPropagator />
