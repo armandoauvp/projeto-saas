@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
 /*
-  Direção:
-  1. Tinta quase preta tingida de quente + papel cinza claro como neutros; um acento laranja só para ações e o fulcro 3D.
-  2. DM Sans para tudo: peso 500 nos títulos, 400 no corpo (vem da referência visual escolhida).
-  3. Grade de 12 colunas com linhas finas (hairlines) separando seções; o degradê claro→escuro aparece uma vez, no hero.
+  Direção (referência: creativemarketing.peachweb.io):
+  1. Tinta quase preta tingida de quente + branco quebrado; o laranja vive só na atmosfera da cena 3D
+     (degradê laranja → vinho → preto). Botões brancos ou pretos.
+  2. DM Sans para tudo: peso 500 nos títulos, 400 no corpo.
+  3. Cena 3D fixa atrás da página; seções sólidas alternam com "janelas" transparentes (hero, tese, inscrição).
+     Grade de 12 colunas com linhas finas separando as seções sólidas.
 */
 @theme {
   --color-ink: #0e0d0c;
@@ -41,7 +43,9 @@ html {
 }
 
 body {
-  background: var(--color-ink);
+  /* Mesmo degradê da cena 3D, para quando o WebGL não carregar. */
+  background: linear-gradient(180deg, #d9692a 0%, #c4561d 20%, #7e2a10 45%, #2a0f07 70%, #0e0d0c 90%) fixed,
+    var(--color-ink);
   color: var(--color-fg);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -50,6 +54,17 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+/* Granulação de filme sobre a cena, abaixo do conteúdo. */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: -10;
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 ::selection {

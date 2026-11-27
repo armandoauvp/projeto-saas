@@ -304,7 +304,7 @@ export function ApplicationForm() {
           <button
             type="submit"
             disabled={sending}
-            className="inline-flex min-h-12 items-center rounded-[var(--radius-button)] bg-accent px-6 text-base font-medium text-ink transition-colors duration-150 ease-out hover:bg-accent-hover disabled:cursor-wait disabled:opacity-70"
+            className="inline-flex min-h-12 items-center rounded-[var(--radius-button)] bg-fg px-6 text-base font-medium text-ink transition-colors duration-150 ease-out hover:bg-paper-2 disabled:cursor-wait disabled:opacity-70"
           >
             {sending ? "Enviando inscrição..." : "Enviar inscrição"}
           </button>

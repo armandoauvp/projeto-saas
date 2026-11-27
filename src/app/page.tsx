@@ -1,9 +1,10 @@
 import { ApplicationForm } from "@/components/application-form";
-import { Lever3D } from "@/components/lever-3d";
+import { CoinScene } from "@/components/coin-scene";
 import { YoutubeFacade } from "@/components/youtube-facade";
 import { people, site, type Person } from "@/content/site";
 
 const container = "mx-auto w-full max-w-[1200px] px-4 sm:px-8";
+const h2 = "text-[clamp(1.75rem,3.4vw,2.75rem)] font-medium leading-[1.1] tracking-[var(--tracking-display)]";
 
 function AuvpMark({ className = "" }: { className?: string }) {
   if (site.auvpLogoWhite) {
@@ -17,7 +18,7 @@ function PrimaryButton({ href, children }: { href: string; children: React.React
   return (
     <a
       href={href}
-      className="inline-flex min-h-12 items-center rounded-[var(--radius-button)] bg-accent px-6 text-base font-medium text-ink transition-colors duration-150 ease-out hover:bg-accent-hover active:bg-accent"
+      className="inline-flex min-h-12 items-center rounded-[var(--radius-button)] bg-fg px-6 text-base font-medium text-ink transition-colors duration-150 ease-out hover:bg-paper-2"
     >
       {children}
     </a>
@@ -26,30 +27,35 @@ function PrimaryButton({ href, children }: { href: string; children: React.React
 
 function Hero() {
   return (
-    <header className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[linear-gradient(180deg,#dcdad5_0%,#c9c6c0_24%,#6a6762_52%,#1b1a18_74%,#0e0d0c_88%)]">
-      <nav className={`${container} flex items-center justify-between pt-6 text-ink`} aria-label="Principal">
-        <a href="#" className="text-lg font-semibold">
+    <header data-coin-stage="hero" className="relative flex min-h-[100svh] flex-col">
+      <nav className={`${container} flex items-center justify-between pt-6`} aria-label="Principal">
+        <a href="#" className="inline-flex min-h-11 items-center text-xl font-medium tracking-[var(--tracking-display)] text-fg">
           {site.name}
         </a>
-        <span className="text-sm text-ink-muted">{site.partners}</span>
+        <a
+          href="#inscricao"
+          className="inline-flex min-h-11 items-center rounded-[var(--radius-button)] bg-ink px-5 text-sm font-medium text-fg transition-colors duration-150 ease-out hover:bg-ink-3"
+        >
+          Inscrever projeto
+        </a>
       </nav>
 
-      <Lever3D className="pointer-events-none absolute inset-x-0 top-[7%] -z-10 mx-auto h-[30svh] max-w-[900px] md:top-[4%] md:h-[56svh]" />
-
-      <div className={`${container} mt-auto pb-12 pt-[34svh] md:pb-20 md:pt-[52svh]`}>
-        <h1 className="max-w-[15ch] text-[clamp(2.5rem,6.4vw,4.5rem)] font-medium leading-[1.02] tracking-[var(--tracking-display)] text-fg">
-          A gente investe no seu SaaS. A maior parte continua sua.
-        </h1>
-        <div className="mt-8 grid gap-8 md:grid-cols-12 md:items-end">
-          <p className="max-w-[52ch] text-lg leading-relaxed text-fg-muted md:col-span-7">
-            O Galego e a AUVP compram uma participação pequena da sua empresa, num valuation justo, e
-            entram com dinheiro, distribuição e gente para ela crescer.
+      {/* Texto empilhado à esquerda, centrado na altura das moedas (que ficam à direita). */}
+      <div className={`${container} flex flex-1 items-end pb-12 pt-[42svh] md:items-center md:py-16`}>
+        <div data-hero-copy className="max-w-[640px]">
+          <p className="text-base font-medium text-fg">{site.partners}</p>
+          <h1 className="mt-4 max-w-[13ch] text-[clamp(2.75rem,6.6vw,5.25rem)] font-medium leading-[1] tracking-[var(--tracking-display)] text-fg">
+            A gente investe no seu SaaS. A maior parte continua sua.
+          </h1>
+          <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-fg/85">
+            O Galego e a AUVP compram uma participação pequena da sua empresa, num valuation justo, e entram com
+            dinheiro, distribuição e gente para ela crescer.
           </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-4 md:col-span-5 md:justify-end">
+          <div className="mt-8 flex flex-wrap gap-3">
             <PrimaryButton href="#inscricao">Inscrever meu projeto</PrimaryButton>
             <a
               href="#como-funciona"
-              className="inline-flex min-h-11 items-center text-base text-fg underline decoration-line underline-offset-4 transition-colors duration-150 ease-out hover:decoration-fg"
+              className="inline-flex min-h-12 items-center rounded-[var(--radius-button)] border border-fg/30 px-6 text-base text-fg transition-colors duration-150 ease-out hover:border-fg"
             >
               Ver como funciona
             </a>
@@ -63,11 +69,13 @@ function Hero() {
 function Video() {
   if (!site.youtubeVideoId) return null;
   return (
-    <section className={`${container} pb-24`} aria-labelledby="video-title">
-      <h2 id="video-title" className="sr-only">
-        Vídeo do Galego explicando a proposta
-      </h2>
-      <YoutubeFacade videoId={site.youtubeVideoId} title="Galego explica a proposta da Alavanca" />
+    <section className="bg-ink pt-16" aria-labelledby="video-title">
+      <div className={container}>
+        <h2 id="video-title" className="sr-only">
+          Vídeo do Galego explicando a proposta
+        </h2>
+        <YoutubeFacade videoId={site.youtubeVideoId} title="Galego explica a proposta da Alavanca" />
+      </div>
     </section>
   );
 }
@@ -81,12 +89,9 @@ const problems = [
 
 function Problems() {
   return (
-    <section className="border-t border-line py-24 md:py-32" aria-labelledby="problemas-title">
+    <section className="bg-ink py-24 md:py-32" aria-labelledby="problemas-title">
       <div className={`${container} grid gap-12 md:grid-cols-12`}>
-        <h2
-          id="problemas-title"
-          className="text-[clamp(1.75rem,3.4vw,2.75rem)] font-medium leading-[1.1] tracking-[var(--tracking-display)] md:col-span-5"
-        >
+        <h2 id="problemas-title" className={`${h2} md:col-span-5`}>
           O Brasil tem muito dev e muito empreendedor bom. Construir uma empresa aqui continua difícil.
         </h2>
         <dl className="md:col-span-6 md:col-start-7">
@@ -111,12 +116,9 @@ const support = [
 
 function Support() {
   return (
-    <section className="border-t border-line pb-28 pt-20 md:pb-40 md:pt-28" aria-labelledby="apoio-title">
+    <section className="border-t border-line bg-ink pb-28 pt-20 md:pb-40 md:pt-28" aria-labelledby="apoio-title">
       <div className={container}>
-        <h2
-          id="apoio-title"
-          className="max-w-[22ch] text-[clamp(1.75rem,3.4vw,2.75rem)] font-medium leading-[1.1] tracking-[var(--tracking-display)]"
-        >
+        <h2 id="apoio-title" className={`${h2} max-w-[22ch]`}>
           Você foca no que faz melhor. A gente entra com dinheiro, conhecimento e acesso.
         </h2>
 
@@ -145,24 +147,31 @@ function Support() {
   );
 }
 
+// Janela para a cena: moeda grande (founder) e moeda pequena (nós).
 function Thesis() {
   return (
-    <section className="bg-paper py-24 text-ink md:py-36" aria-labelledby="tese-title">
-      <div className={`${container} grid gap-10 md:grid-cols-12`}>
-        <h2
-          id="tese-title"
-          className="text-[clamp(2.25rem,5.2vw,4rem)] font-medium leading-[1.02] tracking-[var(--tracking-display)] md:col-span-7"
-        >
-          Você continua dono da maior parte da empresa.
-        </h2>
-        <div className="space-y-5 text-lg leading-relaxed text-ink-muted md:col-span-5 md:pt-3">
-          <p>
-            Quando alguém compra 60% ou 80% de uma startup no começo, a empresa deixa de ser do founder. Ele vira
-            funcionário e passa a ficar com a menor parte do lucro.
-          </p>
-          <p className="text-ink">
-            A gente compra uma parte pequena, num valuation justo, e alavanca o negócio para todo mundo ganhar mais.
-          </p>
+    <section
+      data-coin-stage="thesis"
+      className="flex min-h-[115svh] items-end pb-24 pt-[45svh] md:items-center md:py-40"
+      aria-labelledby="tese-title"
+    >
+      <div className={`${container} grid gap-8 md:grid-cols-12`}>
+        <div className="md:col-span-6">
+          <h2
+            id="tese-title"
+            className="text-[clamp(2.25rem,5.2vw,4.25rem)] font-medium leading-[1.02] tracking-[var(--tracking-display)]"
+          >
+            Você continua dono da maior parte da empresa.
+          </h2>
+          <div className="mt-8 max-w-[46ch] space-y-5 text-lg leading-relaxed text-fg">
+            <p>
+              Quando alguém compra 60% ou 80% de uma startup no começo, a empresa deixa de ser do founder. Ele vira
+              funcionário e passa a ficar com a menor parte do lucro.
+            </p>
+            <p>
+              A gente compra uma parte pequena, num valuation justo, e alavanca o negócio para todo mundo ganhar mais.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -196,13 +205,10 @@ function PersonBlock({ person }: { person: Person }) {
 
 function People() {
   return (
-    <section className="py-20 md:py-28" aria-labelledby="quem-title">
+    <section className="bg-ink py-20 md:py-28" aria-labelledby="quem-title">
       <div className={`${container} grid gap-12 md:grid-cols-12`}>
         <div className="md:col-span-4">
-          <h2
-            id="quem-title"
-            className="text-[clamp(1.75rem,3.4vw,2.75rem)] font-medium leading-[1.1] tracking-[var(--tracking-display)]"
-          >
+          <h2 id="quem-title" className={h2}>
             Quem está do outro lado
           </h2>
           <p className="mt-5 max-w-[36ch] leading-relaxed text-fg-muted">
@@ -228,13 +234,10 @@ const steps = [
 
 function HowItWorks() {
   return (
-    <section id="como-funciona" className="scroll-mt-8 border-t border-line py-24 md:py-32" aria-labelledby="como-title">
+    <section id="como-funciona" className="scroll-mt-8 border-t border-line bg-ink py-24 md:py-32" aria-labelledby="como-title">
       <div className={`${container} grid gap-14 md:grid-cols-12`}>
         <div className="md:col-span-5">
-          <h2
-            id="como-title"
-            className="text-[clamp(1.75rem,3.4vw,2.75rem)] font-medium leading-[1.1] tracking-[var(--tracking-display)]"
-          >
+          <h2 id="como-title" className={h2}>
             O que a gente procura
           </h2>
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-fg-muted">
@@ -249,18 +252,18 @@ function HowItWorks() {
           </div>
         </div>
         <div className="md:col-span-6 md:col-start-7">
-        <h3 className="mb-6 text-xl font-medium">Como funciona</h3>
-        <ol>
-          {steps.map(([title, text], index) => (
-            <li key={title} className="grid grid-cols-[2.5rem_1fr] border-t border-line py-6 first:border-t-0 first:pt-0">
-              <span className="font-medium tabular-nums text-fg-muted">{index + 1}</span>
-              <div>
-                <p className="font-medium text-fg">{title}</p>
-                <p className="mt-1 leading-relaxed text-fg-muted">{text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+          <h3 className="mb-6 text-xl font-medium">Como funciona</h3>
+          <ol>
+            {steps.map(([title, text], index) => (
+              <li key={title} className="grid grid-cols-[2.5rem_1fr] border-t border-line py-6 first:border-t-0 first:pt-0">
+                <span className="font-medium tabular-nums text-fg-muted">{index + 1}</span>
+                <div>
+                  <p className="font-medium text-fg">{title}</p>
+                  <p className="mt-1 leading-relaxed text-fg-muted">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
@@ -269,18 +272,25 @@ function HowItWorks() {
 
 function Apply() {
   return (
-    <section id="inscricao" className="scroll-mt-8 border-t border-line bg-ink-2 py-24 md:py-32" aria-labelledby="inscricao-title">
-      <div className="mx-auto w-full max-w-[760px] px-4 sm:px-8">
-        <h2
-          id="inscricao-title"
-          className="text-[clamp(2rem,4.4vw,3.25rem)] font-medium leading-[1.05] tracking-[var(--tracking-display)]"
-        >
-          Bora firmar uma sociedade e alavancar a sua empresa juntos?
-        </h2>
-        <p className="mt-5 text-lg leading-relaxed text-fg-muted">
-          Os campos com * são obrigatórios. Se ainda não tiver algum número, deixe em branco.
-        </p>
-        <ApplicationForm />
+    <section id="inscricao" className="scroll-mt-4" aria-labelledby="inscricao-title">
+      {/* Janela para a pilha de moedas. */}
+      <div data-coin-stage="stack" className="flex min-h-[90svh] items-end pb-16 pt-[40svh] md:items-center md:py-32">
+        <div className={container}>
+          <h2
+            id="inscricao-title"
+            className="max-w-[14ch] text-[clamp(2.25rem,5.6vw,4.5rem)] font-medium leading-[1.02] tracking-[var(--tracking-display)]"
+          >
+            Bora firmar uma sociedade e alavancar a sua empresa juntos?
+          </h2>
+        </div>
+      </div>
+      <div className="bg-ink pb-24 md:pb-32">
+        <div className="mx-auto w-full max-w-[760px] px-4 pt-16 sm:px-8 md:pt-20">
+          <p className="text-lg leading-relaxed text-fg-muted">
+            Os campos com * são obrigatórios. Se ainda não tiver algum número, deixe em branco.
+          </p>
+          <ApplicationForm />
+        </div>
       </div>
     </section>
   );
@@ -288,7 +298,7 @@ function Apply() {
 
 function Footer() {
   return (
-    <footer className="border-t border-line py-12">
+    <footer className="border-t border-line bg-ink py-12">
       <div className={`${container} flex flex-col gap-6 text-sm text-fg-muted sm:flex-row sm:items-center sm:justify-between`}>
         <p className="flex items-center gap-2">
           <span className="font-semibold text-fg">{site.name}</span> é um projeto do Galego com a
@@ -314,6 +324,8 @@ function Footer() {
 export default function Home() {
   return (
     <>
+      <CoinScene />
+      <div className="grain" aria-hidden="true" />
       <Hero />
       <main>
         <Video />
