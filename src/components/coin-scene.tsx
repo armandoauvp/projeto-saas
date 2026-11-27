@@ -75,8 +75,9 @@ export function CoinScene() {
         return;
       }
 
-      let maxDpr = isSmall() ? 1.5 : 2;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxDpr));
+      // Renderiza sempre a 2x (supersampling em telas 1x): o metal cintila menos nas bordas finas.
+      let maxDpr = 2;
+      renderer.setPixelRatio(maxDpr);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.0;
@@ -173,11 +174,16 @@ export function CoinScene() {
         [0.855, -RIM],
         [0.83, -FIELD],
         [0, -FIELD],
-      ].map(([x, y]) => new THREE.Vector2(x, y));
-      const radialSegments = isSmall() ? 180 : 360;
+      ]
+        .map(([x, y]) => new THREE.Vector2(x, y))
+        // O torno do three espera o perfil de baixo para cima; na ordem inversa as faces
+        // ficam viradas para dentro e o "A" do verso aparece através da moeda.
+        .reverse();
+      const radialSegments = isSmall() ? 432 : 720;
       const body = new THREE.LatheGeometry(profile, radialSegments);
       // Serrilha: afunda a borda em ranhuras regulares.
-      const grooves = isSmall() ? 90 : 150;
+      // Ranhuras suaves (senoide) e largas o bastante para não ficarem menores que um pixel.
+      const grooves = isSmall() ? 72 : 120;
       const pos = body.attributes.position;
       for (let i = 0; i < pos.count; i++) {
         const x = pos.getX(i);
@@ -186,38 +192,42 @@ export function CoinScene() {
         const r = Math.hypot(x, z);
         if (r > 0.995 && Math.abs(y) < 0.056) {
           const phi = Math.atan2(x, z);
-          const inset = Math.cos(phi * grooves) > 0 ? 0 : 0.014;
+          const inset = 0.009 * (0.5 - 0.5 * Math.cos(phi * grooves));
           const k = (r - inset) / r;
           pos.setXYZ(i, x * k, y, z * k);
         }
       }
       body.computeVertexNormals();
 
-      // "A" da Alavanca: perna, perna, travessa e o vazado do meio.
-      const letter = new THREE.Shape();
-      letter.moveTo(-0.4, -0.4);
-      letter.lineTo(-0.07, 0.42);
-      letter.lineTo(0.07, 0.42);
-      letter.lineTo(0.4, -0.4);
-      letter.lineTo(0.25, -0.4);
-      letter.lineTo(0.165, -0.17);
-      letter.lineTo(-0.165, -0.17);
-      letter.lineTo(-0.25, -0.4);
-      letter.closePath();
-      const counter = new THREE.Path();
-      counter.moveTo(-0.11, -0.04);
-      counter.lineTo(0.11, -0.04);
-      counter.lineTo(0, 0.24);
-      counter.closePath();
-      letter.holes.push(counter);
-      const emblem = new THREE.ExtrudeGeometry(letter, {
-        depth: 0.022,
+      // "A" do wordmark AUVP em relevo, refeito a partir do traçado do SVG oficial
+      // (y para baixo no SVG; centrado e invertido para o plano da moeda).
+      const toCoin = (x: number, y: number) => new THREE.Vector2((x - 184.95) / 51, -(y - 63.1) / 51);
+      const letterA = new THREE.Shape();
+      const moveTo = (x: number, y: number) => letterA.moveTo(...(toCoin(x, y).toArray() as [number, number]));
+      const lineTo = (x: number, y: number) => letterA.lineTo(...(toCoin(x, y).toArray() as [number, number]));
+      moveTo(203.2, 84);
+      lineTo(197, 73.5);
+      lineTo(192.7, 66.1);
+      lineTo(184.6, 52.5);
+      lineTo(166.1, 83.9);
+      lineTo(155.3, 83.9);
+      lineTo(178.6, 45.1);
+      {
+        const c1 = toCoin(179.7, 43.3);
+        const c2 = toCoin(181.7, 42.2);
+        const end = toCoin(183.8, 42.2);
+        letterA.bezierCurveTo(c1.x, c1.y, c2.x, c2.y, end.x, end.y);
+      }
+      lineTo(189.5, 42.2);
+      lineTo(214.6, 84);
+      letterA.closePath();
+      const emblem = new THREE.ExtrudeGeometry(letterA, {
+        depth: 0.03,
         bevelEnabled: true,
-        bevelThickness: 0.008,
-        bevelSize: 0.008,
-        bevelSegments: 2,
+        bevelThickness: 0.01,
+        bevelSize: 0.012,
+        bevelSegments: 3,
       });
-      emblem.scale(0.95, 0.95, 1);
       const front = emblem.clone();
       front.rotateX(-Math.PI / 2);
       front.translate(0, FIELD, 0);
@@ -225,28 +235,28 @@ export function CoinScene() {
       back.rotateX(Math.PI / 2);
       back.rotateY(Math.PI);
       back.translate(0, -FIELD, 0);
-      // Anel fino em volta do "A", como nas moedas de verdade.
-      const ringFront = new THREE.TorusGeometry(0.74, 0.007, 6, 120);
-      ringFront.rotateX(Math.PI / 2);
-      const ringBack = ringFront.clone();
-      ringFront.translate(0, FIELD, 0);
-      ringBack.translate(0, -FIELD, 0);
-      const parts = [body, front, back, ringFront, ringBack].map((g) => {
+      const parts = [body, front, back].map((g) => {
         const ng = g.index ? g.toNonIndexed() : g.clone();
         ng.deleteAttribute("uv");
         return ng;
       });
-      const coinGeometry = mergeGeometries(parts)!;
-      [body, emblem, front, back, ringFront, ringBack, ...parts].forEach((g) => g.dispose());
+      // Grupos: 0 = corpo (campo polido), 1 e 2 = relevo (fosco), como numa moeda de coleção.
+      const coinGeometry = mergeGeometries(parts, true)!;
+      [body, emblem, front, back, ...parts].forEach((g) => g.dispose());
 
       const champagne = new THREE.MeshPhysicalMaterial({
         color: "#f2e2c6",
         metalness: 1,
-        roughness: 0.3,
+        roughness: 0.36,
         clearcoat: 0.25,
         clearcoatRoughness: 0.3,
         envMapIntensity: 1.25,
       });
+      const frosted = champagne.clone();
+      frosted.roughness = 0.68;
+      frosted.color = new THREE.Color("#fff1dc");
+      frosted.clearcoat = 0;
+      const coinMaterials = [champagne, frosted, frosted];
       const satin = champagne.clone();
       satin.roughness = 0.42;
       const ink = new THREE.MeshPhysicalMaterial({
@@ -265,7 +275,7 @@ export function CoinScene() {
       const heroGroup = new THREE.Group();
       rig.add(heroGroup);
       const heroCoins = HERO_COINS.slice(0, isSmall() ? 5 : HERO_COINS.length).map(() => {
-        const coin = new THREE.Mesh(coinGeometry, champagne);
+        const coin = new THREE.Mesh(coinGeometry, coinMaterials);
         heroGroup.add(coin);
         return coin;
       });
@@ -319,9 +329,22 @@ export function CoinScene() {
       // --- 3. Pilha.
       const stackGroup = new THREE.Group();
       rig.add(stackGroup);
-      const stackCount = isSmall() ? 9 : 12;
-      const stackCoins = Array.from({ length: stackCount }, () => {
-        const coin = new THREE.Mesh(coinGeometry, champagne);
+      // Duas pilhas (uma alta e uma menor atrás, à direita), crescendo juntas, altura por altura.
+      const STACKS = isSmall()
+        ? [
+            { count: 15, x: 0, z: 0 },
+            { count: 9, x: 1.15, z: -0.8 },
+          ]
+        : [
+            { count: 24, x: 0, z: 0 },
+            { count: 14, x: 1.25, z: -0.85 },
+          ];
+      const stackSlots = STACKS.flatMap((s, si) =>
+        Array.from({ length: s.count }, (_, level) => ({ stack: si, level, x: s.x, z: s.z })),
+      ).sort((a, b) => a.level - b.level || a.stack - b.stack);
+      const stackCount = stackSlots.length;
+      const stackCoins = stackSlots.map(() => {
+        const coin = new THREE.Mesh(coinGeometry, coinMaterials);
         stackGroup.add(coin);
         return coin;
       });
@@ -467,15 +490,21 @@ export function CoinScene() {
           stackGroup.visible = raw > -0.05 && raw < 1.05;
           const p = clamp(raw);
           const anchorY = pageToWorldY(stack.top + stack.height * (small ? 0.3 : 0.55), smoothScroll);
-          stackGroup.position.set(small ? 0 : visW * 0.24, anchorY - (small ? 0.7 : 1.2), 0);
-          stackGroup.rotation.set(0.38, -0.4 + (reduceMotion ? 0 : p * 0.5), -0.06);
-          stackGroup.scale.setScalar(small ? 0.62 : 0.85);
-          const grow = reduceMotion ? 1 : smooth(0.1, 0.6, p);
+          stackGroup.position.set(small ? -0.3 : visW * 0.2, anchorY - (small ? 0.95 : 1.55), 0);
+          stackGroup.rotation.set(0.32, -0.4 + (reduceMotion ? 0 : p * 0.5), -0.05);
+          stackGroup.scale.setScalar(small ? 0.5 : 0.72);
+          const grow = reduceMotion ? 1 : smooth(0.08, 0.62, p);
           stackCoins.forEach((coin, i) => {
+            const { level, x, z } = stackSlots[i];
+            // Cada moeda cai no lugar quando o progresso passa a sua vez.
             const local = clamp(grow * stackCount - i);
             const drop = easeOut(local);
             coin.visible = local > 0.001;
-            coin.position.set(Math.sin(i * 1.7) * 0.05, i * 0.172 + (1 - drop) * 2.6, Math.cos(i * 1.3) * 0.05);
+            coin.position.set(
+              x + Math.sin(i * 1.7) * 0.05,
+              level * 0.172 + (1 - drop) * 2.6,
+              z + Math.cos(i * 1.3) * 0.05,
+            );
             coin.rotation.set((1 - drop) * 0.9, i * 0.5, (1 - drop) * -0.5);
           });
         }
@@ -538,7 +567,7 @@ export function CoinScene() {
         window.removeEventListener("pointermove", onPointer);
         coinGeometry.dispose();
         sectorCache.forEach((g) => g.dispose());
-        [champagne, satin, ink].forEach((m) => m.dispose());
+        [champagne, frosted, satin, ink].forEach((m) => m.dispose());
         background.geometry.dispose();
         (background.material as THREE_NS.Material).dispose();
         bgTexture.dispose();

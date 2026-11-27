@@ -16,15 +16,15 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "Alavanca | Galego × AUVP investem no seu SaaS",
+  title: "Alavanca AUVP | Galego e AUVP investem no seu SaaS",
   description,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Alavanca | Galego × AUVP investem no seu SaaS",
+    title: "Alavanca AUVP | Galego e AUVP investem no seu SaaS",
     description,
     type: "website",
     locale: "pt_BR",
-    siteName: "Alavanca",
+    siteName: "Alavanca AUVP",
   },
 };
 
@@ -35,7 +35,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className={`${dmSans.variable} antialiased`}>
-      <body className="min-h-screen">
+      <body className="min-h-screen text-pretty">
         {children}
         <UtmPropagator />
       </body>

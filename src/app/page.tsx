@@ -4,15 +4,7 @@ import { YoutubeFacade } from "@/components/youtube-facade";
 import { people, site, type Person } from "@/content/site";
 
 const container = "mx-auto w-full max-w-[1200px] px-4 sm:px-8";
-const h2 = "text-[clamp(1.75rem,3.4vw,2.75rem)] font-medium leading-[1.1] tracking-[var(--tracking-display)]";
-
-function AuvpMark({ className = "" }: { className?: string }) {
-  if (site.auvpLogoWhite) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={site.auvpLogoWhite} alt="AUVP" className={`h-5 w-auto ${className}`} />;
-  }
-  return <span className={`font-semibold tracking-normal ${className}`}>AUVP</span>;
-}
+const h2 = "text-balance text-[clamp(1.75rem,3.4vw,2.75rem)] font-medium leading-[1.1] tracking-[var(--tracking-display)]";
 
 function PrimaryButton({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -29,8 +21,9 @@ function Hero() {
   return (
     <header data-coin-stage="hero" className="relative flex min-h-[100svh] flex-col">
       <nav className={`${container} flex items-center justify-between pt-6`} aria-label="Principal">
-        <a href="#" className="inline-flex min-h-11 items-center text-xl font-medium tracking-[var(--tracking-display)] text-fg">
-          {site.name}
+        <a href="#" className="inline-flex min-h-11 items-center" aria-label="Alavanca AUVP, início da página">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/alavanca-auvp-branca.svg" alt="" width={169} height={40} className="h-10 w-auto sm:h-11" />
         </a>
         <a
           href="#inscricao"
@@ -44,8 +37,10 @@ function Hero() {
       <div className={`${container} flex flex-1 items-end pb-12 pt-[42svh] md:items-center md:py-16`}>
         <div data-hero-copy className="max-w-[640px]">
           <p className="text-base font-medium text-fg">{site.partners}</p>
-          <h1 className="mt-4 max-w-[13ch] text-[clamp(2.75rem,6.6vw,5.25rem)] font-medium leading-[1] tracking-[var(--tracking-display)] text-fg">
-            A gente investe no seu SaaS. A maior parte continua sua.
+          {/* Uma frase por bloco: evita "no" ou "A" sobrando no fim da linha. */}
+          <h1 className="mt-4 max-w-[14ch] text-[clamp(2.75rem,6.6vw,5.25rem)] font-medium leading-[1] tracking-[var(--tracking-display)] text-fg">
+            <span className="block text-balance">A gente investe no seu SaaS.</span>
+            <span className="block text-balance">A maior parte continua sua.</span>
           </h1>
           <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-fg/85">
             O Galego e a AUVP compram uma participação pequena da sua empresa, num valuation justo, e entram com
@@ -81,24 +76,31 @@ function Video() {
 }
 
 const problems = [
-  ["Construir sozinho", "É difícil construir algo sem suporte e sem a ajuda de gente experiente."],
+  ["Sozinho", "É difícil construir algo sem suporte e sem a ajuda de gente experiente."],
   ["Burocracia", "Lidar com as questões burocráticas de uma empresa é difícil."],
-  ["Juros altos", "Com a taxa de juros do Brasil, conseguir investimento fica bem mais difícil."],
-  ["Escalar", "Mesmo uma startup muito boa trava por falta de caixa, de distribuição ou de parceiros estratégicos."],
+  ["Juros", "Com a taxa de juros do Brasil, conseguir investimento fica bem mais difícil."],
+  ["Escala", "Mesmo uma startup muito boa trava por falta de caixa, de distribuição ou de parceiros estratégicos."],
 ] as const;
 
+// Os obstáculos em linhas grandes de largura total: o peso visual fica neles, não no título.
 function Problems() {
   return (
     <section className="bg-ink py-24 md:py-32" aria-labelledby="problemas-title">
-      <div className={`${container} grid gap-12 md:grid-cols-12`}>
-        <h2 id="problemas-title" className={`${h2} md:col-span-5`}>
-          O Brasil tem muito dev e muito empreendedor bom. Construir uma empresa aqui continua difícil.
+      <div className={container}>
+        <h2 id="problemas-title" className="max-w-[34ch] text-balance text-xl font-medium leading-snug text-fg md:text-2xl">
+          O Brasil tem muito dev e muito empreendedor bom.{" "}
+          <span className="text-fg-muted">Construir uma empresa aqui continua difícil por quatro motivos.</span>
         </h2>
-        <dl className="md:col-span-6 md:col-start-7">
+        <dl className="mt-14 md:mt-20">
           {problems.map(([title, text]) => (
-            <div key={title} className="grid gap-1 border-t border-line py-6 first:border-t-0 first:pt-0 sm:grid-cols-[10rem_1fr] sm:gap-6">
-              <dt className="font-medium text-fg">{title}</dt>
-              <dd className="leading-relaxed text-fg-muted">{text}</dd>
+            <div
+              key={title}
+              className="grid gap-3 border-t border-line py-7 last:border-b md:grid-cols-12 md:items-baseline md:gap-8 md:py-9"
+            >
+              <dt className="text-[clamp(2.5rem,7vw,5.5rem)] font-medium leading-[0.95] tracking-[var(--tracking-display)] text-fg md:col-span-7">
+                {title}
+              </dt>
+              <dd className="max-w-[40ch] text-lg leading-relaxed text-fg-muted md:col-span-5">{text}</dd>
             </div>
           ))}
         </dl>
@@ -107,40 +109,73 @@ function Problems() {
   );
 }
 
-const support = [
-  ["Dinheiro", "Investimento para você trabalhar full-time no projeto o quanto antes."],
-  ["Gente", "Uma rede grande de talentos para encontrar quem vai trabalhar no projeto. A gente já ajudou pessoas a entrar em empresas e empresas a encontrar pessoas."],
-  ["Founders", "Contato direto com founders de sucesso que construíram empresas em nichos diferentes."],
-  ["AUVP", "A AUVP impacta milhões de investidores todo mês e tem uma comunidade enorme por trás."],
+// Os três pilares do título, cada um com o que entra de fato.
+const pillars = [
+  {
+    title: "Dinheiro",
+    items: ["Investimento para você trabalhar full-time no projeto o quanto antes."],
+  },
+  {
+    title: "Conhecimento",
+    items: [
+      "Contato direto com founders de sucesso que construíram empresas em nichos diferentes.",
+      "Uma rede grande de talentos e experiência em contratação, ajudando pessoas a entrar em empresas e empresas a encontrar pessoas.",
+    ],
+  },
+  {
+    title: "Acesso",
+    items: [
+      "O alcance do Galego no YouTube, no Instagram e no LinkedIn.",
+      "A AUVP, que impacta milhões de investidores todo mês e tem uma comunidade enorme por trás.",
+    ],
+  },
 ] as const;
 
 function Support() {
   return (
-    <section className="border-t border-line bg-ink pb-28 pt-20 md:pb-40 md:pt-28" aria-labelledby="apoio-title">
-      <div className={container}>
-        <h2 id="apoio-title" className={`${h2} max-w-[22ch]`}>
-          Você foca no que faz melhor. A gente entra com dinheiro, conhecimento e acesso.
-        </h2>
-
-        <div className="mt-16 grid gap-12 md:grid-cols-12">
-          <div className="rounded-[var(--radius-panel)] bg-ink-2 p-8 md:col-span-7 md:self-start md:p-12">
-            <h3 className="text-[clamp(1.5rem,2.6vw,2.25rem)] font-medium leading-[1.15] tracking-[var(--tracking-display)]">
-              O Galego vai divulgar o seu negócio.
-            </h3>
-            <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-fg-muted">
-              Muito produto bom não chega no cliente. No YouTube, no Instagram e no LinkedIn, o Galego já
-              alcançou milhões de pessoas e ajudou marcas parceiras a crescer e faturar. Ele vai usar esse mesmo
-              alcance para divulgar a sua empresa.
-            </p>
+    <section className="border-t border-line bg-ink py-24 md:py-32" aria-labelledby="apoio-title">
+      <div className={`${container} grid gap-14 md:grid-cols-12 md:gap-10`}>
+        {/* Esquerda: foto do Galego com a frase dele no roteiro do vídeo. */}
+        <figure className="relative overflow-hidden rounded-[var(--radius-panel)] bg-ink-2 md:col-span-6">
+          {/* Foto do Galego gravando: enquadramento puxado para o rosto, à esquerda do microfone. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/team/augusto-galego-gravando.webp"
+            alt="Augusto Galego gravando um vídeo no estúdio"
+            width={1400}
+            height={782}
+            className="aspect-[4/5] w-full object-cover object-[52%_center] md:absolute md:inset-0 md:aspect-auto md:h-full"
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,rgb(14_13_12/0)_0%,rgb(14_13_12/0.88)_38%,#0e0d0c_100%)] p-6 pt-28 md:p-10 md:pt-40">
+            <p className="text-sm font-medium text-fg-muted">Distribuição</p>
+            <blockquote className="mt-3 text-balance text-[clamp(1.375rem,2.3vw,2rem)] font-medium leading-[1.2] tracking-[var(--tracking-display)] text-fg">
+              &ldquo;Eu vou utilizar do meu alcance, assim como eu utilizei pra divulgar empresas parceiras, pra
+              divulgar o seu negócio.&rdquo;
+            </blockquote>
+            <figcaption className="mt-4 text-fg-muted">Augusto Galego, no vídeo de lançamento</figcaption>
           </div>
-          <dl className="md:col-span-5">
-            {support.map(([title, text]) => (
-              <div key={title} className="border-t border-line py-5 first:border-t-0 first:pt-0">
-                <dt className="font-medium text-fg">{title}</dt>
-                <dd className="mt-1 leading-relaxed text-fg-muted">{text}</dd>
+        </figure>
+
+        <div className="md:col-span-6 md:col-start-7 md:pl-6">
+          <h2 id="apoio-title" className={`${h2} max-w-[20ch]`}>
+            Você foca no que faz melhor. A gente entra com dinheiro, conhecimento e acesso.
+          </h2>
+          <div className="mt-12 space-y-10">
+            {pillars.map((pillar) => (
+              <div key={pillar.title} className="border-t border-line pt-6">
+                <h3 className="text-2xl font-medium tracking-[var(--tracking-display)] text-fg">{pillar.title}</h3>
+                <ul className="mt-3 space-y-2">
+                  {pillar.items.map((item) => (
+                    <li key={item} className="leading-relaxed text-fg-muted">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
-          </dl>
+          </div>
         </div>
       </div>
     </section>
@@ -159,7 +194,7 @@ function Thesis() {
         <div className="md:col-span-6">
           <h2
             id="tese-title"
-            className="text-[clamp(2.25rem,5.2vw,4.25rem)] font-medium leading-[1.02] tracking-[var(--tracking-display)]"
+            className="text-balance text-[clamp(2.25rem,5.2vw,4.25rem)] font-medium leading-[1.02] tracking-[var(--tracking-display)]"
           >
             Você continua dono da maior parte da empresa.
           </h2>
@@ -187,8 +222,11 @@ function PersonBlock({ person }: { person: Person }) {
         <img
           src={person.photo}
           alt={`Foto de ${person.name}`}
-          className="mb-6 aspect-[4/5] w-full rounded-[var(--radius-panel)] object-cover"
+          width={640}
+          height={640}
+          className="mb-6 aspect-square w-full rounded-[var(--radius-panel)] object-cover object-top"
           loading="lazy"
+          decoding="async"
         />
       ) : null}
       <figcaption>
@@ -232,39 +270,43 @@ const steps = [
   ["Proposta", "Com a conversa feita, seguimos para uma proposta de sociedade."],
 ] as const;
 
+// O requisito principal como frase de destaque, e os passos numa linha do tempo horizontal.
 function HowItWorks() {
   return (
-    <section id="como-funciona" className="scroll-mt-8 border-t border-line bg-ink py-24 md:py-32" aria-labelledby="como-title">
-      <div className={`${container} grid gap-14 md:grid-cols-12`}>
-        <div className="md:col-span-5">
-          <h2 id="como-title" className={h2}>
-            O que a gente procura
-          </h2>
-          <div className="mt-6 space-y-4 text-lg leading-relaxed text-fg-muted">
-            <p>
-              Qualquer pessoa pode se inscrever. Do nosso lado, a gente quer o founder trabalhando full-time no
-              projeto o mais rápido possível, e o investimento existe também para isso.
-            </p>
-            <p>
-              Investir em startup early stage é investir nos founders. Por isso o formulário pergunta tanto sobre
-              você quanto sobre o produto.
-            </p>
-          </div>
+    <section id="como-funciona" className="scroll-mt-8 border-t border-line bg-ink py-24 md:py-36" aria-labelledby="como-title">
+      <div className={container}>
+        <h2 id="como-title" className="text-sm font-medium text-fg-muted">
+          O que a gente procura
+        </h2>
+        <p className="mt-6 max-w-[24ch] text-balance text-[clamp(2rem,4.6vw,3.75rem)] font-medium leading-[1.05] tracking-[var(--tracking-display)] text-fg">
+          Founder trabalhando full-time no projeto, o mais rápido possível.
+        </p>
+        <div className="mt-8 grid max-w-[880px] gap-5 text-lg leading-relaxed text-fg-muted md:grid-cols-2 md:gap-10">
+          <p>Qualquer pessoa pode se inscrever. O investimento existe também para você conseguir se dedicar só ao projeto.</p>
+          <p>
+            Investir em startup early stage é investir nos founders. Por isso o formulário pergunta tanto sobre você
+            quanto sobre o produto.
+          </p>
         </div>
-        <div className="md:col-span-6 md:col-start-7">
-          <h3 className="mb-6 text-xl font-medium">Como funciona</h3>
-          <ol>
-            {steps.map(([title, text], index) => (
-              <li key={title} className="grid grid-cols-[2.5rem_1fr] border-t border-line py-6 first:border-t-0 first:pt-0">
-                <span className="font-medium tabular-nums text-fg-muted">{index + 1}</span>
-                <div>
-                  <p className="font-medium text-fg">{title}</p>
-                  <p className="mt-1 leading-relaxed text-fg-muted">{text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+
+        <h3 className="mt-20 text-xl font-medium md:mt-28">Como funciona</h3>
+        <ol className="relative mt-8 grid gap-10 md:grid-cols-4 md:gap-8">
+          {/* Linha que liga os passos: horizontal no desktop, vertical no celular. */}
+          <span
+            aria-hidden="true"
+            className="absolute bottom-2 left-[7px] top-2 w-px bg-fg/25 md:bottom-auto md:left-0 md:right-0 md:top-[7px] md:h-px md:w-auto"
+          />
+          {steps.map(([title, text], index) => (
+            <li key={title} className="relative pl-10 md:pl-0 md:pt-12">
+              <span aria-hidden="true" className="absolute left-0 top-0 size-[15px] rounded-full border border-fg/60 bg-ink" />
+              <p className="text-[clamp(2.5rem,4vw,3.5rem)] font-medium leading-none tracking-[var(--tracking-display)] text-fg-muted tabular-nums">
+                {index + 1}
+              </p>
+              <p className="mt-4 text-lg font-medium text-fg">{title}</p>
+              <p className="mt-2 leading-relaxed text-fg-muted">{text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
@@ -278,7 +320,7 @@ function Apply() {
         <div className={container}>
           <h2
             id="inscricao-title"
-            className="max-w-[14ch] text-[clamp(2.25rem,5.6vw,4.5rem)] font-medium leading-[1.02] tracking-[var(--tracking-display)]"
+            className="max-w-[17ch] text-balance text-[clamp(2.25rem,5.6vw,4.5rem)] font-medium leading-[1.02] tracking-[var(--tracking-display)]"
           >
             Bora firmar uma sociedade e alavancar a sua empresa juntos?
           </h2>
@@ -300,12 +342,17 @@ function Footer() {
   return (
     <footer className="border-t border-line bg-ink py-12">
       <div className={`${container} flex flex-col gap-6 text-sm text-fg-muted sm:flex-row sm:items-center sm:justify-between`}>
-        <p className="flex items-center gap-2">
-          <span className="font-semibold text-fg">{site.name}</span> é um projeto do Galego com a
-          <a href={site.auvpUrl} className="inline-flex min-h-11 items-center text-fg hover:underline" rel="noopener">
-            <AuvpMark />
-          </a>
-        </p>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/alavanca-auvp-laranja.svg" alt="Alavanca AUVP" width={135} height={32} className="h-8 w-auto" />
+          <p>
+            Um projeto do Galego com a{" "}
+            <a href={site.auvpUrl} className="text-fg underline-offset-4 hover:underline" rel="noopener">
+              AUVP
+            </a>
+            .
+          </p>
+        </div>
         <nav className="flex gap-6" aria-label="Rodapé">
           {site.galegoChannelUrl ? (
             <a href={site.galegoChannelUrl} className="inline-flex min-h-11 items-center hover:text-fg" rel="noopener">
