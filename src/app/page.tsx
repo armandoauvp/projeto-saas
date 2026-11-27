@@ -300,12 +300,12 @@ function HowItWorks() {
 function Apply() {
   return (
     <section id="inscricao" className="scroll-mt-4" aria-labelledby="inscricao-title">
-      {/* Janela para a chuva de moedas: chamada no topo; no fundo, um degradê escuro cobre as
-          moedas e emenda com o formulário. */}
+      {/* Janela para a chuva de moedas. Um véu escuro cobre a seção inteira (contraste para o texto
+          e o botão) e fica preto na base, emendando com o formulário. */}
       <div data-coin-stage="stack" className="relative isolate min-h-[105svh] pb-[45svh] pt-24 md:pt-32">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[55%] bg-[linear-gradient(180deg,rgb(14_13_12/0)_0%,rgb(14_13_12/0.55)_45%,#0e0d0c_100%)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(14_13_12/0.42)_0%,rgb(14_13_12/0.5)_40%,rgb(14_13_12/0.78)_70%,#0e0d0c_100%)]"
         />
         <div className={container}>
           <h2
