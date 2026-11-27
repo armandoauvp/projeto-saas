@@ -1,4 +1,4 @@
-# SEO e GEO da Alavanca AUVP
+# SEO e GEO do Merge AUVP
 
 Diretriz para manter a página encontrável no Google (SEO) e bem descrita por assistentes de IA como ChatGPT, Claude, Gemini e Perplexity (GEO). Vale para pessoas e para IAs que editarem este projeto.
 
@@ -12,7 +12,7 @@ Diretriz para manter a página encontrável no Google (SEO) e bem descrita por a
 | Fatos do programa (o que é, tese, o que entra, requisitos, passos) | `src/content/seo.ts` (`programFacts`) | Alimentam o JSON-LD e o `/llms.txt`. Só o que a página afirma. |
 | Dados estruturados (schema.org) | `src/content/seo.ts` (`homeJsonLd`), renderizado em `src/app/page.tsx` | Organization, WebSite, WebPage, Person e HowTo. |
 | Pessoas | `src/content/site.ts` (`people`) | Nome, cargo e foto. Entram nos cards, no JSON-LD e no `/llms.txt`. |
-| Metadados globais (Open Graph, Twitter, robots) | `src/app/layout.tsx` | Usa `seo`. Páginas internas definem só `title` (o modelo vira "Título \| Alavanca AUVP"), `description` e `alternates.canonical`. |
+| Metadados globais (Open Graph, Twitter, robots) | `src/app/layout.tsx` | Usa `seo`. Páginas internas definem só `title` (o modelo vira "Título \| Merge AUVP"), `description` e `alternates.canonical`. |
 | Imagem de compartilhamento 1200×630 | `src/app/opengraph-image.tsx` | Gerada no build. Tem título e chamada próprios; mantenha alinhados com o hero. |
 | Favicon e ícones | `src/app/icon.svg`, `src/app/favicon.ico`, `src/app/apple-icon.tsx` | O `.ico` (16/32/48 px) é gerado a partir do `apple-icon`; ver "Regerar o favicon.ico". |
 | Manifesto | `src/app/manifest.ts` | |
@@ -53,7 +53,7 @@ Diretriz para manter a página encontrável no Google (SEO) e bem descrita por a
 
 ## GEO: como escrever para assistentes de IA
 
-- **Frases que se sustentam sozinhas.** "Alavanca AUVP é uma iniciativa de investimento em SaaS..." em vez de "aqui a gente...". Assistentes citam trechos soltos.
+- **Frases que se sustentam sozinhas.** "Merge AUVP é uma iniciativa de investimento em SaaS..." em vez de "aqui a gente...". Assistentes citam trechos soltos.
 - **Nomes completos e entidades claras.** Pessoa, empresa e programa sempre pelo nome.
 - **Fatos no texto visível.** O que só existe em imagem, vídeo ou animação não é lido.
 - **Nada inventado.** Números, prazos, valores e garantias só entram se forem oficiais e estiverem na página.

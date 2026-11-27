@@ -9,7 +9,7 @@ import type * as THREE_NS from "three";
   - "hero"   ("a gente investe"): moedas de metal caindo, como investimento entrando
   - "thesis" ("você continua dono da maior parte"): a participação da empresa em 3D; a fatia do
              investidor começa com 80% e encolhe enquanto você lê, a sua cresce
-  - "stack"  ("alavancar a sua empresa"): chuva lenta de moedas em vários planos de profundidade
+  - "stack"  ("Bora fazer esse merge?"): chuva lenta de moedas em vários planos de profundidade
 
   Renderiza só quando algo muda (rolagem, ponteiro, entrada, resize) ou enquanto a chuva está na tela.
 */
@@ -508,7 +508,7 @@ export function CoinScene() {
           const youDir = INVESTOR_DIR + Math.PI;
           youAnchor.set(Math.cos(youDir) * 0.5, Math.sin(youDir) * 0.5, PIE_DEPTH / 2 + 0.05);
           investorAnchor.set(Math.cos(INVESTOR_DIR) * 0.66, Math.sin(INVESTOR_DIR) * 0.66, PIE_DEPTH / 2 + 0.05);
-          investorLabel.textContent = share > 0.45 ? "Investidor" : "Alavanca";
+          investorLabel.textContent = share > 0.45 ? "Investidor" : "AUVP";
         }
         thesisGroup.updateMatrixWorld(true);
         placeLabel(youLabel, youSlice, youAnchor, thesisVisible);

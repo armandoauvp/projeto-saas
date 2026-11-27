@@ -26,9 +26,9 @@ function Hero() {
     <section data-coin-stage="hero" className="relative flex min-h-[100svh] flex-col" aria-labelledby="hero-title">
       <header>
         <nav className={`${container} flex items-center justify-between pt-6`} aria-label="Principal">
-          <a href="#" className="inline-flex min-h-11 items-center" aria-label="Alavanca AUVP, início da página">
+          <a href="#" className="inline-flex min-h-11 items-center" aria-label="Merge AUVP, início da página">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/alavanca-auvp-branca.svg" alt="" width={169} height={40} className="h-10 w-auto sm:h-11" />
+            <img src="/brand/merge-auvp-branca.svg" alt="" width={177} height={40} className="h-10 w-auto sm:h-11" />
           </a>
           <a
             href="#inscricao"
@@ -75,7 +75,7 @@ function Video() {
         <h2 id="video-title" className="sr-only">
           Vídeo do Augusto Galego explicando a proposta
         </h2>
-        <YoutubeFacade videoId={site.youtubeVideoId} title="Augusto Galego explica a proposta da Alavanca AUVP" />
+        <YoutubeFacade videoId={site.youtubeVideoId} title="Augusto Galego explica a proposta do Merge AUVP" />
       </div>
     </section>
   );
@@ -210,7 +210,7 @@ function Thesis() {
               funcionário e passa a ficar com a menor parte do lucro.
             </p>
             <p>
-              A gente compra uma parte pequena, num valuation justo, e alavanca o negócio para todo mundo ganhar mais.
+              A gente compra uma parte pequena, num valuation justo, e trabalha junto para o negócio crescer e todo mundo ganhar mais.
             </p>
           </div>
         </div>
@@ -317,7 +317,7 @@ function Apply() {
             id="inscricao-title"
             className="max-w-[16ch] text-balance text-[clamp(2.75rem,7.4vw,6.25rem)] font-medium leading-[0.98] tracking-[var(--tracking-display)] [text-shadow:0_2px_24px_rgb(14_13_12/0.45)]"
           >
-            Bora firmar uma sociedade e alavancar a sua empresa juntos?
+            Bora fazer esse merge?
           </h2>
           <div className="mt-8 flex flex-col gap-6 md:mt-10 md:flex-row md:items-center md:gap-10">
             <a
@@ -327,7 +327,7 @@ function Apply() {
               Começar minha inscrição
             </a>
             <p className="max-w-[40ch] text-lg leading-relaxed text-fg [text-shadow:0_1px_12px_rgb(14_13_12/0.75)]">
-              São 4 etapas: você, o projeto, os números e o envio. Qualquer pessoa pode se inscrever.
+              Uma sociedade para a sua empresa crescer, com você dono da maior parte. São 4 etapas e qualquer pessoa pode se inscrever.
             </p>
           </div>
         </div>
@@ -350,7 +350,7 @@ function Footer() {
       <div className={`${container} flex flex-col gap-6 text-sm text-fg-muted sm:flex-row sm:items-center sm:justify-between`}>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/alavanca-auvp-laranja.svg" alt="Alavanca AUVP" width={135} height={32} className="h-8 w-auto" />
+          <img src="/brand/merge-auvp-laranja.svg" alt="Merge AUVP" width={142} height={32} className="h-8 w-auto" />
           <p>
             Um projeto do Augusto Galego com a{" "}
             <a href={site.auvpUrl} className="text-fg underline-offset-4 hover:underline" rel="noopener">

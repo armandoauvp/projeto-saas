@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-// Ícone da tela inicial do iOS: o mesmo símbolo do icon.svg, sem cantos (o iOS arredonda sozinho).
+// Ícone da tela inicial do iOS: o "m" da marca (2º arco em laranja), sem cantos (o iOS arredonda sozinho).
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
@@ -9,11 +9,9 @@ export default function AppleIcon() {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", background: "#0e0d0c" }}>
         <svg width="180" height="180" viewBox="0 0 64 64">
-          <g transform="translate(32 34) scale(0.52) translate(-34 -63)">
-            <path d="M8,100 L34,58 L60,100 Z" fill="#ff7a1a" />
-            <g transform="rotate(-22 34 52)">
-              <rect x="-18" y="45.5" width="104" height="13" fill="#ffffff" />
-            </g>
+          <g transform="translate(32 33.5) scale(0.62) translate(-38.5 -73.75)" fill="none" strokeWidth="13">
+            <path d="M6.5,100 V70 a16,16 0 0,1 32,0 V100" stroke="#f3f1ec" />
+            <path d="M38.5,70 a16,16 0 0,1 32,0 V100" stroke="#ff7a1a" />
           </g>
         </svg>
       </div>

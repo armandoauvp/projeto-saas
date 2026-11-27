@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Política de privacidade",
-  description: "Como a Alavanca AUVP trata os dados enviados no formulário de inscrição, conforme a LGPD.",
+  description: "Como o Merge AUVP trata os dados enviados no formulário de inscrição, conforme a LGPD.",
   alternates: { canonical: "/privacidade" },
 };
 
@@ -22,12 +22,12 @@ export default function Privacidade() {
       {/* <a> de propósito: o UtmPropagator ajusta o href no clique, e o <Link> navegaria pelo href original. */}
       {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
       <a href="/" className="inline-flex min-h-11 items-center text-fg-muted hover:text-fg">
-        Voltar para a Alavanca AUVP
+        Voltar para o Merge AUVP
       </a>
       <h1 className="mt-8 text-4xl font-medium tracking-[var(--tracking-display)]">Política de privacidade</h1>
       <div className="mt-10 space-y-6 text-lg leading-relaxed text-fg-muted [&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-medium [&_h2]:text-fg">
         <p>
-          Esta página explica como tratamos os dados enviados no formulário de inscrição da Alavanca AUVP, projeto do
+          Esta página explica como tratamos os dados enviados no formulário de inscrição do Merge AUVP, projeto do
           Augusto Galego com a AUVP.
         </p>
         <h2>Quais dados coletamos</h2>

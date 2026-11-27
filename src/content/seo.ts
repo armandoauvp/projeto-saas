@@ -4,16 +4,16 @@
 import { people, site } from "./site";
 
 export const seo = {
-  siteName: "Alavanca AUVP",
+  siteName: "Merge AUVP",
   locale: "pt_BR",
   language: "pt-BR",
   // Até ~60 caracteres: aparece como título no Google e na aba.
-  title: "Alavanca AUVP | Augusto Galego e AUVP investem no seu SaaS",
+  title: "Merge AUVP | Augusto Galego e AUVP investem no seu SaaS",
   // Até ~155 caracteres: descrição no Google e nos cards de compartilhamento.
   description:
     "Augusto Galego e a AUVP investem em SaaS e empresas de tecnologia: participação pequena, valuation justo e o founder com a maior parte. Inscreva seu projeto.",
   // Texto alternativo da imagem de compartilhamento.
-  ogAlt: "Alavanca AUVP: a gente investe no seu SaaS. A maior parte continua sua.",
+  ogAlt: "Merge AUVP: a gente investe no seu SaaS. A maior parte continua sua.",
   themeColor: "#0e0d0c",
 };
 
@@ -21,7 +21,7 @@ export const seo = {
 // que é o que assistentes de IA leem para responder sobre a iniciativa. Só o que a página afirma.
 export const programFacts = {
   oQueE:
-    "Alavanca AUVP é uma iniciativa de investimento em SaaS e empresas de tecnologia brasileiras, conduzida por Augusto Galego, criador de conteúdo de tecnologia, e pela AUVP.",
+    "Merge AUVP é uma iniciativa de investimento em SaaS e empresas de tecnologia brasileiras, conduzida por Augusto Galego, criador de conteúdo de tecnologia, e pela AUVP.",
   tese:
     "O investimento compra uma participação pequena da empresa, num valuation justo. O founder continua dono da maior parte.",
   oQueEntra: [
@@ -90,7 +90,7 @@ export function homeJsonLd() {
       {
         "@type": "HowTo",
         "@id": pageUrl("/#como-funciona"),
-        name: "Como se inscrever na Alavanca AUVP",
+        name: "Como se inscrever no Merge AUVP",
         description: programFacts.comoSeInscrever,
         inLanguage: seo.language,
         step: programFacts.passos.map(([name, text], i) => ({

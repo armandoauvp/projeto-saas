@@ -4,7 +4,7 @@ import { seo } from "@/content/seo";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: seo.siteName,
-    short_name: "Alavanca",
+    short_name: "Merge",
     description: seo.description,
     lang: seo.language,
     start_url: "/",

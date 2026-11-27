@@ -1,5 +1,5 @@
 // Guarda as UTMs da visita no sessionStorage e devolve para formulário e links.
-const STORAGE_KEY = "alavanca:utm";
+const STORAGE_KEY = "merge:utm";
 
 export type UtmParams = Record<string, string>;
 

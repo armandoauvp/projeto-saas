@@ -1,4 +1,4 @@
-# Alavanca AUVP (Augusto Galego × AUVP)
+# Merge AUVP (Augusto Galego × AUVP)
 
 Landing page de captação de SaaS e empresas de tecnologia para investimento. Next.js 16 (App Router) + Tailwind 4, deploy na Vercel.
 

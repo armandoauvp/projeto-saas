@@ -1,13 +1,17 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { seo } from "@/content/seo";
-import { site } from "@/content/site";
 
-// Imagem de compartilhamento (WhatsApp, LinkedIn, X, Slack...). Mesmo degradê e símbolo da página.
+// Imagem de compartilhamento (WhatsApp, LinkedIn, X, Slack...). Mesmo degradê da página e a logo oficial
+// (lida de public/brand, então acompanha a marca).
 export const alt = seo.ogAlt;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const svg = await readFile(join(process.cwd(), "public/brand/merge-auvp-branca.svg"));
+  const logo = `data:image/svg+xml;base64,${svg.toString("base64")}`;
   return new ImageResponse(
     (
       <div
@@ -22,15 +26,10 @@ export default function OpengraphImage() {
           background: "linear-gradient(180deg, #d9692a 0%, #c4561d 22%, #7e2a10 52%, #2a0f07 78%, #0e0d0c 100%)",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <svg width="72" height="56" viewBox="-18 26 104 76">
-            <path d="M8,100 L34,58 L60,100 Z" fill="#0e0d0c" />
-            <g transform="rotate(-22 34 52)">
-              <rect x="-18" y="45.5" width="104" height="13" fill="#f3f1ec" />
-            </g>
-          </svg>
-          <div style={{ display: "flex", fontSize: 40, fontWeight: 600, letterSpacing: -1 }}>alavanca</div>
-          <div style={{ display: "flex", fontSize: 22, opacity: 0.85, marginLeft: 8 }}>{site.partners}</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logo} alt="" width={265} height={60} />
+          <div style={{ display: "flex", fontSize: 24, opacity: 0.85 }}>com Augusto Galego</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div style={{ display: "flex", fontSize: 76, fontWeight: 600, lineHeight: 1.02, letterSpacing: -2, maxWidth: 900 }}>
