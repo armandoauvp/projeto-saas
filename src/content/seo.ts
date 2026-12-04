@@ -43,6 +43,43 @@ export const programFacts = {
   comoSeInscrever: "A inscrição é feita pelo formulário na própria página, em 3 etapas: o projeto, os números e os dados de quem se inscreve.",
 };
 
+// Perguntas frequentes. Aparecem no fim da página, no JSON-LD (FAQPage) e no /llms.txt.
+// Só respostas que a página e o formulário já sustentam: nada de prazos, valores ou garantias.
+export const faq = [
+  [
+    "O que é a Merge AUVP?",
+    "É uma iniciativa de smart money do Augusto Galego com a AUVP para SaaS e empresas de tecnologia brasileiras. A gente vira sócio minoritário e trabalha junto com o founder para a empresa crescer.",
+  ],
+  [
+    "Vocês colocam dinheiro na empresa?",
+    "Não. É smart money, sem aporte de dinheiro. O que a gente coloca é distribuição, conhecimento e rede.",
+  ],
+  [
+    "O que vocês recebem em troca?",
+    "Uma participação pequena na empresa. O founder continua dono da maior parte, e todo mundo ganha mais quando o negócio cresce.",
+  ],
+  [
+    "Quem pode se inscrever?",
+    "Qualquer pessoa com um SaaS ou uma empresa de tecnologia. O formulário aceita projetos em qualquer estágio, da ideia à receita recorrente.",
+  ],
+  [
+    "Preciso trabalhar full-time no projeto?",
+    "A gente quer o founder trabalhando full-time no projeto o mais rápido possível. Se hoje você trabalha nele em paralelo, pode se inscrever e contar isso no formulário.",
+  ],
+  [
+    "Preciso ter faturamento ou mostrar o código?",
+    "Não. Os campos de números são opcionais e o link do repositório também. Conte o que tiver, mesmo que sejam valores aproximados.",
+  ],
+  [
+    "O que acontece depois que eu me inscrevo?",
+    "A gente avalia quais projetos fazem sentido e em quais tem capacidade de contribuir. Com os founders dos projetos selecionados, a gente entra em contato e segue para uma proposta de sociedade.",
+  ],
+  [
+    "O que vocês fazem com os meus dados?",
+    "Usamos para avaliar o seu projeto e entrar em contato sobre ele, conforme a política de privacidade.",
+  ],
+] as const;
+
 export const pageUrl = (path = "/") => new URL(path, site.url).toString();
 
 // JSON-LD da página inicial. Espelha só o que está visível na página.
@@ -98,6 +135,16 @@ export function homeJsonLd() {
           position: i + 1,
           name,
           text,
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        "@id": pageUrl("/#faq"),
+        inLanguage: seo.language,
+        mainEntity: faq.map(([question, answer]) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: { "@type": "Answer", text: answer },
         })),
       },
     ],

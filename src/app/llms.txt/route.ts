@@ -1,4 +1,4 @@
-import { pageUrl, programFacts, seo } from "@/content/seo";
+import { faq, pageUrl, programFacts, seo } from "@/content/seo";
 import { people } from "@/content/site";
 
 // /llms.txt: resumo factual da iniciativa para assistentes de IA (GEO), no formato proposto em
@@ -21,6 +21,9 @@ export function GET() {
     "",
     "## Como funciona",
     ...programFacts.passos.map(([name, text], i) => `${i + 1}. ${name}: ${text}`),
+    "",
+    "## Perguntas frequentes",
+    ...faq.flatMap(([question, answer]) => [`- ${question} ${answer}`]),
     "",
     "## Como se inscrever",
     `- ${programFacts.comoSeInscrever}`,

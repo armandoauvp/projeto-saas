@@ -2,7 +2,7 @@ import { ApplicationForm } from "@/components/application-form";
 import { CoinScene } from "@/components/coin-scene";
 import { StepsTimeline } from "@/components/steps-timeline";
 import { YoutubeFacade } from "@/components/youtube-facade";
-import { homeJsonLd } from "@/content/seo";
+import { faq, homeJsonLd } from "@/content/seo";
 import { people, site, type Person } from "@/content/site";
 
 const container = "mx-auto w-full max-w-[1200px] px-4 sm:px-8";
@@ -347,6 +347,46 @@ function Apply() {
   );
 }
 
+// Perguntas frequentes (textos em src/content/seo.ts, que também alimenta o JSON-LD e o /llms.txt).
+// <details> nativo: abre e fecha sem JavaScript e funciona pelo teclado.
+function Faq() {
+  return (
+    <section id="faq" className="scroll-mt-8 border-t border-line bg-ink py-24 md:py-32" aria-labelledby="faq-title">
+      <div className={`${container} grid gap-12 md:grid-cols-12`}>
+        <div className="md:col-span-4">
+          <h2 id="faq-title" className={h2}>
+            Perguntas frequentes
+          </h2>
+          <p className="mt-5 max-w-[34ch] leading-relaxed text-fg-muted">
+            O que mais perguntam sobre como a Merge AUVP funciona, em respostas curtas.
+          </p>
+          <a
+            href="#inscricao-etapas"
+            className="mt-8 inline-flex min-h-12 items-center whitespace-nowrap rounded-[var(--radius-button)] bg-fg px-6 text-base font-medium text-ink transition-colors duration-150 ease-out hover:bg-paper-2"
+          >
+            Começar minha inscrição
+          </a>
+        </div>
+        <div className="md:col-span-7 md:col-start-6">
+          {faq.map(([question, answer]) => (
+            <details key={question} className="group border-t border-line last:border-b">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg font-medium text-fg transition-colors duration-150 ease-out hover:text-fg/80 [&::-webkit-details-marker]:hidden">
+                {question}
+                {/* Sinal de mais que vira menos quando a resposta está aberta. */}
+                <span aria-hidden="true" className="relative size-4 shrink-0">
+                  <span className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-fg-muted" />
+                  <span className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-fg-muted transition-transform duration-200 ease-out group-open:scale-y-0" />
+                </span>
+              </summary>
+              <p className="max-w-[60ch] pb-6 pr-10 leading-relaxed text-fg-muted">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer className="border-t border-line bg-ink py-12">
@@ -396,6 +436,7 @@ export default function Home() {
         <People />
         <HowItWorks />
         <Apply />
+        <Faq />
       </main>
       <Footer />
     </>
