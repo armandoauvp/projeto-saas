@@ -8,12 +8,12 @@ export const seo = {
   locale: "pt_BR",
   language: "pt-BR",
   // Até ~60 caracteres: aparece como título no Google e na aba.
-  title: "Merge AUVP | Augusto Galego e AUVP investem no seu SaaS",
+  title: "Merge AUVP | Smart money para o seu SaaS",
   // Até ~155 caracteres: descrição no Google e nos cards de compartilhamento.
   description:
-    "Augusto Galego e a AUVP investem em SaaS e empresas de tecnologia: participação pequena, valuation justo e o founder com a maior parte. Inscreva seu projeto.",
+    "Augusto Galego e a AUVP viram sócios minoritários do seu SaaS e entram com distribuição, conhecimento e rede, sem aporte de dinheiro. Inscreva seu projeto.",
   // Texto alternativo da imagem de compartilhamento.
-  ogAlt: "Merge AUVP: a gente investe no seu SaaS. A maior parte continua sua.",
+  ogAlt: "Merge AUVP: a gente vira sócio do seu SaaS. A maior parte continua sua.",
   themeColor: "#0e0d0c",
 };
 
@@ -21,18 +21,18 @@ export const seo = {
 // que é o que assistentes de IA leem para responder sobre a iniciativa. Só o que a página afirma.
 export const programFacts = {
   oQueE:
-    "Merge AUVP é uma iniciativa de investimento em SaaS e empresas de tecnologia brasileiras, conduzida por Augusto Galego, criador de conteúdo de tecnologia, e pela AUVP.",
+    "Merge AUVP é uma iniciativa de smart money para SaaS e empresas de tecnologia brasileiras, conduzida por Augusto Galego, criador de conteúdo de tecnologia, e pela AUVP.",
   tese:
-    "O investimento compra uma participação pequena da empresa, num valuation justo. O founder continua dono da maior parte.",
+    "Augusto Galego e a AUVP entram como sócios minoritários, com uma participação pequena, em troca de trabalhar junto com o founder. Não há aporte de dinheiro. O founder continua dono da maior parte.",
   oQueEntra: [
-    "Dinheiro: investimento para o founder trabalhar full-time no projeto o quanto antes.",
-    "Conhecimento: contato direto com founders de sucesso e uma rede de talentos com experiência em contratação.",
-    "Acesso: o alcance de Augusto Galego no YouTube, no Instagram e no LinkedIn, e a comunidade da AUVP, que impacta milhões de investidores todo mês.",
+    "Distribuição: o alcance de Augusto Galego no YouTube, no Instagram e no LinkedIn, e a comunidade da AUVP, que impacta milhões de investidores todo mês.",
+    "Conhecimento: ajuda para estruturar a empresa e contato direto com founders de sucesso de nichos diferentes.",
+    "Rede: uma rede grande de talentos e experiência em contratação para montar o time.",
   ],
   requisitos: [
     "Qualquer pessoa pode se inscrever.",
     "A iniciativa quer o founder trabalhando full-time no projeto o mais rápido possível.",
-    "Investir em startup early stage é investir nos founders, por isso a inscrição pergunta sobre a pessoa e sobre o produto.",
+    "Em startup early stage, quem mais pesa são os founders, por isso a inscrição pergunta sobre o produto e sobre a pessoa.",
   ],
   passos: [
     ["Inscrição", "O founder preenche o formulário com o projeto, os números que tiver e um pouco sobre si."],
@@ -40,7 +40,7 @@ export const programFacts = {
     ["Conversa", "A equipe entra em contato com os founders dos projetos selecionados."],
     ["Proposta", "Com a conversa feita, o próximo passo é uma proposta de sociedade."],
   ] as const,
-  comoSeInscrever: "A inscrição é feita pelo formulário na própria página, em 4 etapas: você, o projeto, os números e o envio.",
+  comoSeInscrever: "A inscrição é feita pelo formulário na própria página, em 3 etapas: o projeto, os números e os dados de quem se inscreve.",
 };
 
 export const pageUrl = (path = "/") => new URL(path, site.url).toString();

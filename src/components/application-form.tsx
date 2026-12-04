@@ -12,17 +12,28 @@ type FieldErrors = Record<string, string>;
 
 // Etapas do formulário e os campos de cada uma (para validar por etapa e voltar à etapa certa
 // quando o servidor apontar um erro).
+// Os dados pessoais ficam por último: a pessoa conta do projeto antes de se identificar.
 const STEPS = [
-  {
-    title: "Você",
-    fields: ["nome", "email", "whatsapp", "linkedin", "cidade", "sobre_voce", "curriculo_link", "dedicacao", "socios"],
-  },
   {
     title: "O projeto",
     fields: ["projeto_nome", "projeto_link", "repo_link", "apresentacao", "apresentacao_link", "estagio"],
   },
   { title: "Números", fields: ["faturamento", "usuarios", "acessos", "custos", "infra", "numeros_extra"] },
-  { title: "Envio", fields: ["consentimento"] },
+  {
+    title: "Você",
+    fields: [
+      "nome",
+      "email",
+      "whatsapp",
+      "linkedin",
+      "cidade",
+      "sobre_voce",
+      "curriculo_link",
+      "dedicacao",
+      "socios",
+      "consentimento",
+    ],
+  },
 ] as const;
 const LAST = STEPS.length - 1;
 
@@ -110,7 +121,6 @@ export function ApplicationForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [summary, setSummary] = useState<[string, string][]>([]);
 
   // Foco e rolagem pendentes são aplicados depois do render (efeito abaixo), sem depender de quadros de animação.
   const pendingFocus = useRef<string | null>(null);
@@ -140,22 +150,6 @@ export function ApplicationForm() {
   const goTo = (next: number) => {
     setStep(next);
     setErrors({});
-    if (next === LAST && formRef.current) {
-      const fd = new FormData(formRef.current);
-      const get = (k: string) => String(fd.get(k) ?? "").trim();
-      setSummary(
-        (
-          [
-            ["Nome", get("nome")],
-            ["E-mail", get("email")],
-            ["WhatsApp", get("whatsapp")],
-            ["Projeto", get("projeto_nome")],
-            ["Link", get("projeto_link")],
-            ["Estágio", get("estagio")],
-          ] as [string, string][]
-        ).filter(([, v]) => v),
-      );
-    }
     // Leva a pessoa para o topo do formulário e anuncia a etapa nova.
     pendingStepScroll.current = true;
   };
@@ -318,7 +312,7 @@ export function ApplicationForm() {
           <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" />
         ) : null}
 
-        <Step index={0} current={step}>
+        <Step index={2} current={step}>
           <div className="grid gap-7 sm:grid-cols-2">
             <Field name="nome" label="Nome" required error={errors.nome}>
               {(p) => <input {...p} name="nome" autoComplete="name" required className={inputClass} />}
@@ -369,7 +363,7 @@ export function ApplicationForm() {
           </div>
         </Step>
 
-        <Step index={1} current={step}>
+        <Step index={0} current={step}>
           <div className="grid gap-7 sm:grid-cols-2">
             <Field name="projeto_nome" label="Nome do projeto ou empresa" required error={errors.projeto_nome}>
               {(p) => <input {...p} name="projeto_nome" required className={inputClass} />}
@@ -407,7 +401,7 @@ export function ApplicationForm() {
           </Field>
         </Step>
 
-        <Step index={2} current={step}>
+        <Step index={1} current={step}>
           <p className="leading-relaxed text-fg-muted">Tudo opcional. Pode usar faixas ou valores aproximados.</p>
           <div className="grid gap-7 sm:grid-cols-2">
             <Field name="faturamento" label="Faturamento mensal" error={errors.faturamento}>
@@ -431,17 +425,8 @@ export function ApplicationForm() {
           </div>
         </Step>
 
-        <Step index={3} current={step}>
-          {summary.length ? (
-            <dl className="grid gap-x-8 gap-y-4 rounded-[var(--radius-panel)] border border-line p-6 sm:grid-cols-2">
-              {summary.map(([label, value]) => (
-                <div key={label} className="min-w-0">
-                  <dt className="text-sm text-fg-muted">{label}</dt>
-                  <dd className="mt-0.5 truncate text-fg">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : null}
+        {/* Aceite e anti-spam no fim da última etapa, junto com os dados pessoais. */}
+        <div hidden={step !== LAST} className="mt-10 grid gap-7 border-t border-line pt-8">
           <div>
             <label className="flex min-h-11 cursor-pointer items-start gap-3 leading-relaxed">
               <input
@@ -464,7 +449,7 @@ export function ApplicationForm() {
           {TURNSTILE_SITE_KEY ? (
             <div className="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-theme="dark" data-language="pt-br" />
           ) : null}
-        </Step>
+        </div>
 
         {/* Campo escondido para pegar bots. */}
         <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">

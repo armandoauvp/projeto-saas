@@ -6,7 +6,7 @@ import type * as THREE_NS from "three";
 /*
   Cena 3D fixa atrás da página inteira, sobre um degradê laranja → preto renderizado na própria cena.
   Cada momento ilustra o texto da seção onde está preso (data-coin-stage):
-  - "hero"   ("a gente investe"): moedas de metal caindo, como investimento entrando
+  - "hero"   ("a gente vira sócio"): moedas de metal caindo, o valor que a sociedade traz
   - "thesis" ("você continua dono da maior parte"): a participação da empresa em 3D; a fatia do
              investidor começa com 80% e encolhe enquanto você lê, a sua cresce
   - "stack"  ("Bora fazer esse merge?"): chuva lenta de moedas em vários planos de profundidade

@@ -45,12 +45,12 @@ function Hero() {
           <p className="text-base font-medium text-fg">{site.partners}</p>
           {/* Uma frase por bloco: evita "no" ou "A" sobrando no fim da linha. */}
           <h1 id="hero-title" className="mt-4 max-w-[14ch] text-[clamp(2.75rem,6.6vw,5.25rem)] font-medium leading-[1] tracking-[var(--tracking-display)] text-fg">
-            <span className="block text-balance">A gente investe no seu SaaS.</span>
+            <span className="block text-balance">A gente vira sócio do seu SaaS.</span>
             <span className="block text-balance">A maior parte continua sua.</span>
           </h1>
           <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-fg/85">
-            O Augusto Galego e a AUVP compram uma participação pequena da sua empresa, num valuation justo, e entram com
-            dinheiro, distribuição e gente para ela crescer.
+            O Augusto Galego e a AUVP entram como sócios minoritários e trabalham junto com você em distribuição,
+            conhecimento e rede. É smart money: sem aporte de dinheiro, com o que faz a empresa crescer.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <PrimaryButton href="#inscricao">Inscrever meu projeto</PrimaryButton>
@@ -84,8 +84,8 @@ function Video() {
 const problems = [
   ["Sozinho", "É difícil construir algo sem suporte e sem a ajuda de gente experiente."],
   ["Burocracia", "Lidar com as questões burocráticas de uma empresa é difícil."],
-  ["Juros", "Com a taxa de juros do Brasil, conseguir investimento fica bem mais difícil."],
-  ["Escala", "Mesmo uma startup muito boa trava por falta de caixa, de distribuição ou de parceiros estratégicos."],
+  ["Rede", "Encontrar gente boa para contratar e parceiros estratégicos é difícil quando você não conhece ninguém."],
+  ["Escala", "Mesmo uma startup muito boa trava por falta de distribuição ou de quem ajude a estruturar a empresa."],
 ] as const;
 
 // Os obstáculos em linhas grandes de largura total: o peso visual fica neles, não no título.
@@ -118,21 +118,24 @@ function Problems() {
 // Os três pilares do título, cada um com o que entra de fato.
 const pillars = [
   {
-    title: "Dinheiro",
-    items: ["Investimento para você trabalhar full-time no projeto o quanto antes."],
+    title: "Distribuição",
+    items: [
+      "O alcance do Augusto Galego no YouTube, no Instagram e no LinkedIn.",
+      "A AUVP, que impacta milhões de investidores todo mês e tem uma comunidade enorme por trás.",
+    ],
   },
   {
     title: "Conhecimento",
     items: [
+      "Ajuda para estruturar a empresa e levar o negócio para um patamar maior e mais lucrativo.",
       "Contato direto com founders de sucesso que construíram empresas em nichos diferentes.",
-      "Uma rede grande de talentos e experiência em contratação, ajudando pessoas a entrar em empresas e empresas a encontrar pessoas.",
     ],
   },
   {
-    title: "Acesso",
+    title: "Rede",
     items: [
-      "O alcance do Augusto Galego no YouTube, no Instagram e no LinkedIn.",
-      "A AUVP, que impacta milhões de investidores todo mês e tem uma comunidade enorme por trás.",
+      "Uma rede grande de talentos para encontrar quem vai trabalhar no projeto.",
+      "Experiência em contratação dos dois lados: ajudando pessoas a entrar em empresas e empresas a encontrar pessoas.",
     ],
   },
 ] as const;
@@ -166,7 +169,7 @@ function Support() {
 
         <div className="md:col-span-6 md:col-start-7 md:pl-6">
           <h2 id="apoio-title" className={`${h2} max-w-[20ch]`}>
-            Você foca no que faz melhor. A gente entra com dinheiro, conhecimento e acesso.
+            Você foca no que faz melhor. A gente entra com distribuição, conhecimento e rede.
           </h2>
           <div className="mt-12 space-y-10">
             {pillars.map((pillar) => (
@@ -206,11 +209,11 @@ function Thesis() {
           </h2>
           <div className="mt-8 max-w-[46ch] space-y-5 text-lg leading-relaxed text-fg">
             <p>
-              Quando alguém compra 60% ou 80% de uma startup no começo, a empresa deixa de ser do founder. Ele vira
+              Quando alguém fica com 60% ou 80% de uma startup no começo, a empresa deixa de ser do founder. Ele vira
               funcionário e passa a ficar com a menor parte do lucro.
             </p>
             <p>
-              A gente compra uma parte pequena, num valuation justo, e trabalha junto para o negócio crescer e todo mundo ganhar mais.
+              A gente fica com uma parte pequena em troca de trabalhar junto, sem aporte de dinheiro, para o negócio crescer e todo mundo ganhar mais.
             </p>
           </div>
         </div>
@@ -288,10 +291,10 @@ function HowItWorks() {
           Founder trabalhando full-time no projeto, o mais rápido possível.
         </p>
         <div className="mt-8 grid max-w-[880px] gap-5 text-lg leading-relaxed text-fg-muted md:grid-cols-2 md:gap-10">
-          <p>Qualquer pessoa pode se inscrever. O investimento existe também para você conseguir se dedicar só ao projeto.</p>
+          <p>Qualquer pessoa pode se inscrever. O apoio rende muito mais quando o founder se dedica só ao projeto.</p>
           <p>
-            Investir em startup early stage é investir nos founders. Por isso o formulário pergunta tanto sobre você
-            quanto sobre o produto.
+            Em startup early stage, quem mais pesa são os founders. Por isso o formulário pergunta tanto sobre o produto
+            quanto sobre você.
           </p>
         </div>
 
@@ -307,10 +310,10 @@ function Apply() {
     <section id="inscricao" className="scroll-mt-4" aria-labelledby="inscricao-title">
       {/* Janela para a chuva de moedas. Um véu escuro cobre a seção inteira (contraste para o texto
           e o botão) e fica preto na base, emendando com o formulário. */}
-      <div data-coin-stage="stack" className="relative isolate min-h-[105svh] pb-[45svh] pt-24 md:pt-32">
+      <div data-coin-stage="stack" className="relative isolate min-h-[72svh] pb-[20svh] pt-24 md:pt-32">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(14_13_12/0.42)_0%,rgb(14_13_12/0.5)_40%,rgb(14_13_12/0.78)_70%,#0e0d0c_100%)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(14_13_12/0.42)_0%,rgb(14_13_12/0.5)_35%,rgb(14_13_12/0.82)_62%,#0e0d0c_88%)]"
         />
         <div className={container}>
           <h2
@@ -327,13 +330,13 @@ function Apply() {
               Começar minha inscrição
             </a>
             <p className="max-w-[40ch] text-lg leading-relaxed text-fg [text-shadow:0_1px_12px_rgb(14_13_12/0.75)]">
-              Uma sociedade para a sua empresa crescer, com você dono da maior parte. São 4 etapas e qualquer pessoa pode se inscrever.
+              Uma sociedade para a sua empresa crescer, com você dono da maior parte. São 3 etapas e qualquer pessoa pode se inscrever.
             </p>
           </div>
         </div>
       </div>
       <div className="bg-ink pb-24 md:pb-32">
-        <div className="mx-auto w-full max-w-[760px] px-4 pt-16 sm:px-8 md:pt-20">
+        <div className="mx-auto w-full max-w-[760px] px-4 pt-6 sm:px-8 md:pt-8">
           <p className="text-lg leading-relaxed text-fg-muted">
             Os campos com * são obrigatórios. Se ainda não tiver algum número, deixe em branco.
           </p>

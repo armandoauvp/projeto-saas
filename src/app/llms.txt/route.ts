@@ -9,7 +9,7 @@ export function GET() {
     "",
     `> ${programFacts.oQueE} ${programFacts.tese}`,
     "",
-    "## O que entra no investimento",
+    "## O que a Merge AUVP traz (smart money, sem aporte de dinheiro)",
     ...programFacts.oQueEntra.map((item) => `- ${item}`),
     "",
     "## Quem está por trás",

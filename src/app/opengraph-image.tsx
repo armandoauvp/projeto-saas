@@ -33,10 +33,10 @@ export default async function OpengraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div style={{ display: "flex", fontSize: 76, fontWeight: 600, lineHeight: 1.02, letterSpacing: -2, maxWidth: 900 }}>
-            A gente investe no seu SaaS. A maior parte continua sua.
+            A gente vira sócio do seu SaaS. A maior parte continua sua.
           </div>
           <div style={{ display: "flex", fontSize: 28, opacity: 0.85 }}>
-            Participação pequena, valuation justo. Inscreva seu projeto.
+            Smart money: distribuição, conhecimento e rede. Inscreva seu projeto.
           </div>
         </div>
       </div>
